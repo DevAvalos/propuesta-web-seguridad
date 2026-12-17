@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l17 6v12c0 11-7.4 19.6-17 24C14.4 40.6 7 32 7 21V9z' fill='%23161a20'/%3E%3Cpath d='M24 12c1 5 8 8 8 15a8 8 0 0 1-16 0c0-3.5 2-6 4-7.5.2 3 1.6 5 3.6 5.5C22.4 20.5 22 16.5 24 12z' fill='%23ff7a1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -26,7 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img,svg{display:block;max-width:100%}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1240px,100% - 2*var(--pad));margin-inline:auto}
-.sec{padding:clamp(5rem,11vw,8rem) 0;position:relative}
+.sec{padding:clamp(5rem,11vw,8rem) 0;position:relative;content-visibility:auto;contain-intrinsic-size:auto 900px}
 .disp{font-family:var(--display);font-stretch:125%;font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
 .h2{font-size:clamp(2rem,5.4vw,4.2rem)}
 .kicker{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -39,18 +40,21 @@ img,svg{display:block;max-width:100%}
 .btn-a:hover{background:var(--accent2);transform:translateY(-2px)}
 .btn-o{border:1px solid rgba(255,255,255,.3)}
 .btn-o:hover{background:#fff;color:#000}
-.rv{opacity:0;transform:perspective(1000px) translateY(56px) rotateX(16deg) scale(.97);transform-origin:50% 100%;transition:opacity .9s ease,transform 1.15s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:perspective(1000px) translateY(56px) rotateX(16deg) scale(.97);transform-origin:50% 100%;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 [data-split] .w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:.08em .04em .14em;margin:-.08em -.04em -.14em}
-[data-split] .c{display:inline-block;transform:translateY(110%) rotate(16deg) skewX(-8deg);transform-origin:0 100%;opacity:0;filter:blur(6px);transition:transform 1s cubic-bezier(.2,.85,.25,1),opacity .7s ease,filter .9s ease;transition-delay:calc(var(--i) * 32ms)}
+[data-split] .c{display:inline-block;transform:translateY(110%) rotate(16deg) skewX(-8deg);transform-origin:0 100%;opacity:0;filter:blur(6px);transition:transform .85s cubic-bezier(.2,.85,.25,1),opacity .6s ease,filter .7s ease;transition-delay:min(calc(var(--i) * 26ms),.6s)}
+.instant,.instant .c{transition:none!important}
+@media (hover:none),(max-width:900px){[data-split] .c{filter:none}}
 [data-split].in .c{transform:none;opacity:1;filter:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (hover:none),(max-width:900px){.grain{display:none}}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,[data-split] .c{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div style="position:fixed;left:50%;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 62px);transform:translateX(-50%);z-index:95;background:rgba(16,19,24,.85);border:1px solid rgba(255,255,255,.15);color:#fff;font:600 11px Inter,sans-serif;padding:.4rem .85rem;border-radius:999px;white-space:nowrap;backdrop-filter:blur(8px)">Propuesta de rediseño · marca y datos de ejemplo</div>
+<div style="position:fixed;left:50%;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 62px);transform:translateX(-50%);z-index:95;background:rgba(16,19,24,.92);border:1px solid rgba(255,255,255,.15);color:#fff;font:600 11px Inter,sans-serif;padding:.4rem .85rem;border-radius:999px;white-space:nowrap">Propuesta de rediseño · marca y datos de ejemplo</div>
 <div class="grain" aria-hidden="true"></div>
 
 <!-- Iconos -->
@@ -86,8 +90,8 @@ img,svg{display:block;max-width:100%}
 .hero-bg{position:absolute;inset:0;z-index:-2;background:
   radial-gradient(60% 50% at 50% 110%,rgba(255,90,20,.55),transparent 70%),
   radial-gradient(40% 40% at 85% 0%,rgba(47,132,255,.22),transparent 70%),
-  radial-gradient(35% 35% at 10% 30%,rgba(255,122,26,.12),transparent 70%),#07090c;animation:breathe 14s ease-in-out infinite alternate}
-@keyframes breathe{to{filter:hue-rotate(-8deg) brightness(1.08)}}
+  radial-gradient(35% 35% at 10% 30%,rgba(255,122,26,.12),transparent 70%),#07090c;animation:breathe 14s ease-in-out infinite alternate;will-change:transform}
+@keyframes breathe{to{transform:scale(1.08)}}
 .hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 55%,#000 15%,transparent 72%);transform:perspective(700px) rotateX(55deg) translateY(30%) scale(1.8);transform-origin:50% 100%}
 #embers{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
 .hero-top{display:flex;justify-content:center;padding-top:1.6rem}
@@ -229,8 +233,8 @@ img,svg{display:block;max-width:100%}
 .li .ico{font-size:1.4rem;color:var(--accent);justify-self:end}
 .li:hover h3,.li.on h3{color:var(--accent);transform:translateX(8px)}
 .li:hover .bar i,.li.on .bar i{width:100%}
-.peek{position:fixed;left:0;top:0;z-index:30;width:230px;aspect-ratio:4/3;border-radius:14px;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s;display:grid;place-items:center;box-shadow:0 30px 60px rgba(0,0,0,.5)}
-.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek{position:fixed;left:0;top:0;z-index:30;will-change:transform;width:230px;aspect-ratio:4/3;border-radius:14px;pointer-events:none;overflow:hidden;opacity:0;transform:translate3d(var(--x,0),var(--y,0),0) translate(-50%,-50%) scale(.85);transition:opacity .25s;display:grid;place-items:center;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.peek.on{opacity:1;transform:translate3d(var(--x,0),var(--y,0),0) translate(-50%,-50%) scale(1)}
 .peek .ico{font-size:96px;stroke-width:.9;color:#fff;position:relative}
 @media (hover:none),(max-width:900px){.peek{display:none}}
 @media (max-width:900px){
@@ -289,7 +293,7 @@ img,svg{display:block;max-width:100%}
 .zone::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:22px 22px;mask-image:radial-gradient(ellipse at 30% 60%,#000,transparent 75%)}
 .zone h2{font-size:clamp(2.2rem,6vw,4.8rem);text-transform:none;font-stretch:115%}
 .zone p{color:#c9ced6;max-width:42ch;margin-top:1rem}
-.mapc{background:rgba(20,24,30,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.mapc{background:rgba(20,24,30,.95);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .mapc iframe{display:block;width:100%;height:230px;border:0;filter:grayscale(.2) contrast(1.05)}
 .mapc a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.1rem;font-size:.85rem}
 .mapc a .ico{font-size:1.1rem;color:var(--accent)}
@@ -449,6 +453,7 @@ footer ul a:hover{color:var(--accent)}
 .mfoot a:hover{color:var(--accent)}
 .mfoot ul{list-style:none;display:grid;gap:.3rem}
 .mcard .btn{width:100%;margin-top:1.4rem;border-radius:10px}
+@media (hover:none),(max-width:900px){.pill{backdrop-filter:none;background:rgba(16,19,24,.96)}.menu{backdrop-filter:none;background:rgba(5,6,8,.8)}}
 .wa-f{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:80;width:54px;height:54px;border-radius:14px;background:#25d366;color:#04210f;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.35);transition:transform .25s}
 .wa-f:hover{transform:translateY(-3px)}
 .wa-f .ico{font-size:28px}
@@ -556,18 +561,20 @@ const setSvc = i => {
 };
 $("#svcCols").addEventListener("click", e => { const c = e.target.closest(".pcol"); if (c) setSvc(+c.dataset.i); });
 if (matchMedia("(hover:hover) and (min-width:901px)").matches) $("#svcCols").addEventListener("mouseover", e => { const c = e.target.closest(".pcol"); if (c) setSvc(+c.dataset.i); });
-let auto = setInterval(() => { const cur = $$(".pcol").findIndex(c => c.classList.contains("on")); setSvc((cur+1) % SERVICES.length); }, 5000);
-$("#svcPanel").addEventListener("pointerenter", () => clearInterval(auto), {once:true});
-$("#svcPanel").addEventListener("focusin", () => clearInterval(auto), {once:true});
+let auto = 0, touched = false;
+const rot = () => { const cur = $$(".pcol").findIndex(c => c.classList.contains("on")); setSvc((cur+1) % SERVICES.length); };
+new IntersectionObserver(([en]) => { clearInterval(auto); if (en.isIntersecting && !touched && !reduce) auto = setInterval(rot, 5000); }).observe($("#svcPanel"));
+["pointerenter","focusin","touchstart"].forEach(ev => $("#svcPanel").addEventListener(ev, () => { touched = true; clearInterval(auto); }, {once:true, passive:true}));
 
 // Pilares: lista con vista previa que sigue al cursor
 $("#pillars").innerHTML = PILLARS.map(([t,d,i,b],k) => `<div class="li rv" data-k="${k}"><span class="n">${pad(k+1)}</span><h3>${t}</h3><p>${d}</p><span class="bar"><i></i></span>${ico(i)}</div>`).join("");
-const peek = $("#peek");
+const peek = $("#peek"); let px = 0, py = 0, pq = 0;
 $("#pillars").addEventListener("mousemove", e => {
   const li = e.target.closest(".li"); if (!li) return;
   const [, , i, b] = PILLARS[+li.dataset.k];
   if (peek.dataset.k !== li.dataset.k) { peek.className = "peek on " + b; peek.innerHTML = ico(i); peek.dataset.k = li.dataset.k; }
-  peek.style.left = e.clientX + 150 + "px"; peek.style.top = e.clientY + "px";
+  px = e.clientX + 150; py = e.clientY;
+  if (!pq) pq = requestAnimationFrame(() => { peek.style.setProperty("--x", px + "px"); peek.style.setProperty("--y", py + "px"); pq = 0; });
 });
 $("#pillars").addEventListener("mouseleave", () => { peek.classList.remove("on"); peek.dataset.k = ""; });
 
@@ -621,15 +628,17 @@ $$("[data-split]").forEach(el => {
 
 // Animaciones al entrar en pantalla
 const io = new IntersectionObserver(es => es.forEach(en => {
-  if (!en.isIntersecting) return;
-  const el = en.target; io.unobserve(el);
+  const el = en.target, passed = en.boundingClientRect.bottom < 0;
+  if (!en.isIntersecting && !passed) return;
+  io.unobserve(el);
+  if (passed) el.classList.add("instant");
   el.classList.add("in");
   el.querySelectorAll?.("[data-count]").forEach(c => {
     const end = +c.dataset.count, t0 = performance.now();
     const st = t => { const p = Math.min((t - t0) / 1600, 1); c.textContent = Math.round(end * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(st); };
     if (!reduce) requestAnimationFrame(st);
   });
-}), {threshold:.15});
+}), {threshold:.12, rootMargin:"0px 0px 8% 0px"});
 $$(".rv,[data-split],.vid").forEach((el,i) => { if (el.classList.contains("rv")) el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
 
 // Píldora: número y nombre de la sección actual
@@ -642,29 +651,35 @@ const spy = new IntersectionObserver(es => es.forEach(en => {
 }), {rootMargin:"-45% 0px -50% 0px"});
 sections.forEach(s => spy.observe(s));
 
-// Brasas del hero (canvas ligero, se pausa fuera de pantalla)
-const cv = $("#embers"), cx = cv.getContext("2d");
-let W, H, parts = [], run = true;
-const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); };
-const mk = (y) => ({x: Math.random()*W, y: y ?? H + 10, r: Math.random()*2 + .6, v: Math.random()*.6 + .25, s: Math.random()*1.2 + .3, ph: Math.random()*6.28, a: Math.random()*.6 + .3});
-const init = () => { size(); parts = Array.from({length: W < 600 ? 40 : 80}, () => mk(Math.random()*H)); };
+// Brasas del hero: sprite pre-dibujado, se pausa fuera de pantalla o con la pestaña oculta
+const cv = $("#embers"), cx = cv.getContext("2d", {alpha:true});
+const spr = document.createElement("canvas"); spr.width = spr.height = 32;
+{ const g = spr.getContext("2d"), rg = g.createRadialGradient(16,16,0,16,16,16);
+  rg.addColorStop(0,"rgba(255,220,150,1)"); rg.addColorStop(.25,"rgba(255,140,40,.9)"); rg.addColorStop(1,"rgba(255,90,20,0)");
+  g.fillStyle = rg; g.fillRect(0,0,32,32); }
+let W, H, parts = [], vis = true, raf = 0;
+const mobile = matchMedia("(hover:none),(max-width:900px)").matches;
+const size = () => { const d = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); };
+const mk = y => ({x: Math.random()*W, y: y ?? H + 10, r: Math.random()*2 + .6, v: Math.random()*.6 + .25, s: Math.random()*1.2 + .3, ph: Math.random()*6.28, a: Math.random()*.6 + .3});
+const init = () => { size(); parts = Array.from({length: mobile ? 28 : 70}, () => mk(Math.random()*H)); };
 const draw = t => {
-  if (!run) return;
+  raf = 0; if (!vis || document.hidden) return;
   cx.clearRect(0,0,W,H);
   for (const p of parts) {
     p.y -= p.v; p.x += Math.sin(t/1000*p.s + p.ph) * .35;
     if (p.y < -10) Object.assign(p, mk());
-    const life = Math.min(1, p.y / H + .15);
-    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283);
-    cx.fillStyle = `rgba(255,${130 + (p.r*30|0)},40,${p.a*life})`;
-    cx.shadowColor = "rgba(255,120,30,.9)"; cx.shadowBlur = 8; cx.fill();
+    cx.globalAlpha = p.a * Math.min(1, p.y / H + .15);
+    const z = p.r * 6; cx.drawImage(spr, p.x - z/2, p.y - z/2, z, z);
   }
-  requestAnimationFrame(draw);
+  raf = requestAnimationFrame(draw);
 };
+const go = () => { if (!raf && vis && !document.hidden) raf = requestAnimationFrame(draw); };
 if (!reduce) {
-  init(); requestAnimationFrame(draw);
-  addEventListener("resize", () => { init(); });
-  new IntersectionObserver(([en]) => { const was = run; run = en.isIntersecting; if (run && !was) requestAnimationFrame(draw); }).observe($(".hero"));
+  init(); go();
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(init, 200); }, {passive:true});
+  new IntersectionObserver(([en]) => { vis = en.isIntersecting; go(); }).observe($(".hero"));
+  document.addEventListener("visibilitychange", go);
+  new IntersectionObserver(([en]) => $("#strip").style.animationPlayState = en.isIntersecting ? "running" : "paused").observe($(".strip"));
 }
 }
 </script>
