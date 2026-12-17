@@ -4,711 +4,668 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Propuesta de rediseño: web de seguridad e incendios</title>
-<meta name="claude:search" content="Propuesta de rediseño con marca de ejemplo para el sitio web de una empresa de seguridad electrónica y prevención de incendios. Muestra servicios con ventanas de detalle, pilares, videos y un formulario de cotización por WhatsApp. Diseño azul marino y naranja con ilustraciones propias.">
-<meta name="description" content="EMPRESA DEMO S.A.C.: detección y extinción de incendios, motobombas, CCTV e intrusión, diseño e ingeniería. Más de 17 años de experiencia en Perú.">
-<meta name="theme-color" content="#0a1f3d">
-<meta property="og:title" content="DEMO | Seguridad & Prevención">
-<meta property="og:description" content="Soluciones en seguridad electrónica y prevención de incendios en Perú.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231f6fe0'/%3E%3Cstop offset='1' stop-color='%230a2a5c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M24 3l17 6v12c0 11-7.4 19.6-17 24C14.4 40.6 7 32 7 21V9z' fill='url(%23a)'/%3E%3Cpath d='M24 12c1 5 8 8 8 15a8 8 0 0 1-16 0c0-3.5 2-6 4-7.5.2 3 1.6 5 3.6 5.5C22.4 20.5 22 16.5 24 12z' fill='%23ff7a2f'/%3E%3C/svg%3E">
+<meta name="description" content="EMPRESA DEMO S.A.C.: detección y extinción de incendios, motobombas, CCTV e intrusión, diseño e ingeniería bajo normas NFPA. Lima, Perú.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 3l17 6v12c0 11-7.4 19.6-17 24C14.4 40.6 7 32 7 21V9z' fill='%23161a20'/%3E%3Cpath d='M24 12c1 5 8 8 8 15a8 8 0 0 1-16 0c0-3.5 2-6 4-7.5.2 3 1.6 5 3.6 5.5C22.4 20.5 22 16.5 24 12z' fill='%23ff7a1a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --orange:#ff6a24; --orange-d:#e5560f; --amber:#ffb020; --red:#e63b2e;
-  --blue:#1f6fe0; --blue-d:#0d3f8a; --navy:#0a1f3d; --dark:#0d1726;
-  --text:#2b2f36; --muted:#5f6670; --bg:#f4f7fb; --line:#e3e9f1;
-  --radius:18px; --shadow:0 10px 30px rgba(13,23,38,.10); --nav-h:72px;
+  --bg:#0b0d10; --bg2:#12151a; --card:#171b21; --line:rgba(255,255,255,.09);
+  --ink:#f3f4f6; --muted:#9aa1ab; --accent:#ff7a1a; --accent2:#ffb020; --blue:#2f84ff;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --r:18px; --pad:clamp(1.25rem,4vw,3rem);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 8px)}
-body{font-family:Poppins,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img,svg{max-width:100%;display:block}
+*{min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
-.container{width:min(1180px,100% - 2.5rem);margin-inline:auto}
-.section{padding:clamp(4rem,9vw,6.5rem) 0}
-.bg-soft{background:var(--bg)}
-.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
-.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-h1,h2,h3{line-height:1.15;color:var(--dark)}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;margin:.6rem 0 1rem}
-.lead{color:var(--muted);font-size:clamp(1rem,1.6vw,1.08rem);max-width:62ch}
-.lead+.lead{margin-top:1rem}
-.center{text-align:center}.center .lead{margin-inline:auto}
-.about>*,.contact>*,.mv>*,.foot>*,.stats>*,form>*,.hero-grid>*{min-width:0}
-.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-
-/* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.9rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .25s,box-shadow .25s,background .25s,color .25s;min-height:48px;white-space:nowrap}
-.btn .ico{font-size:1.2rem}
-.btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 22px rgba(255,106,36,.35)}
-.btn-primary:hover{background:var(--orange-d);transform:translateY(-2px)}
-.btn-ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
-.btn-ghost:hover{background:#fff;color:var(--dark)}
-.btn-outline{border:2px solid var(--blue);color:var(--blue-d);margin-top:1.6rem}
-.btn-outline:hover{background:var(--blue-d);color:#fff}
-.btn-wa{background:#25d366;color:#fff}
-.btn-wa:hover{background:#1ebe5b;transform:translateY(-2px)}
-
-/* Logo propio */
-.logo{display:inline-flex;align-items:center;gap:.6rem;line-height:1}
-.logo svg{width:42px;height:42px}
-.logo b{font-family:Rajdhani,sans-serif;font-size:1.9rem;font-weight:700;letter-spacing:.04em;color:#fff;transition:color .3s}
-.logo small{display:block;font-family:Rajdhani,sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.2em;color:var(--amber);margin-top:.15rem;white-space:nowrap}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 2*var(--pad));margin-inline:auto}
+.sec{padding:clamp(5rem,11vw,8rem) 0;position:relative}
+.disp{font-family:var(--display);font-stretch:125%;font-weight:800;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
+.h2{font-size:clamp(2rem,5.4vw,4.2rem)}
+.kicker{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.kicker::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.muted{color:var(--muted)}
+.ico{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:50px;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;font-size:.92rem;letter-spacing:.02em;transition:background .25s,color .25s,transform .25s,border-color .25s;white-space:nowrap}
+.btn .ico{font-size:1.15rem}
+.btn-a{background:var(--accent);color:#120800}
+.btn-a:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-o{border:1px solid rgba(255,255,255,.3)}
+.btn-o:hover{background:#fff;color:#000}
+.rv{opacity:0;transform:perspective(1000px) translateY(56px) rotateX(16deg) scale(.97);transform-origin:50% 100%;transition:opacity .9s ease,transform 1.15s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+[data-split] .w{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:top;padding:.08em .04em .14em;margin:-.08em -.04em -.14em}
+[data-split] .c{display:inline-block;transform:translateY(110%) rotate(16deg) skewX(-8deg);transform-origin:0 100%;opacity:0;filter:blur(6px);transition:transform 1s cubic-bezier(.2,.85,.25,1),opacity .7s ease,filter .9s ease;transition-delay:calc(var(--i) * 32ms)}
+[data-split].in .c{transform:none;opacity:1;filter:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,[data-split] .c{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;background:#0d1726;color:#fff;font:600 12px Poppins,sans-serif;padding:.45rem .9rem;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3);white-space:nowrap">Propuesta de rediseño · marca y datos de ejemplo</div>
+<div style="position:fixed;left:50%;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 62px);transform:translateX(-50%);z-index:95;background:rgba(16,19,24,.85);border:1px solid rgba(255,255,255,.15);color:#fff;font:600 11px Inter,sans-serif;padding:.4rem .85rem;border-radius:999px;white-space:nowrap;backdrop-filter:blur(8px)">Propuesta de rediseño · marca y datos de ejemplo</div>
+<div class="grain" aria-hidden="true"></div>
 
-<!-- ===== ICONOS Y LOGO (se reutilizan con <use>) ===== -->
+<!-- Iconos -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="gShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f84ff"/><stop offset="1" stop-color="#0a2a5c"/></linearGradient>
-    <linearGradient id="gFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1f"/><stop offset="1" stop-color="#ffb020"/></linearGradient>
-  </defs>
-  <symbol id="logo" viewBox="0 0 48 48">
-    <path d="M24 3l17 6v12c0 11-7.4 19.6-17 24C14.4 40.6 7 32 7 21V9z" fill="url(#gShield)"/>
-    <path d="M24 3l17 6v12c0 11-7.4 19.6-17 24" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/>
-    <path d="M24 12c1 5 8 8 8 15a8 8 0 0 1-16 0c0-3.5 2-6 4-7.5.2 3 1.6 5 3.6 5.5C22.4 20.5 22 16.5 24 12z" fill="url(#gFlame)"/>
-    <circle cx="24" cy="30" r="2.6" fill="#fff"/>
-  </symbol>
-  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.5 3 5 5.5 5 10.5a5 5 0 0 1-10 0c0-2.3 1.3-3.8 2.5-4.8.1 2 1 3.3 2.3 3.6C11.3 9.2 11 6 12 3z"/></symbol>
+  <defs><linearGradient id="gF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d1f"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs>
+  <symbol id="logo" viewBox="0 0 48 48"><path d="M24 3l17 6v12c0 11-7.4 19.6-17 24C14.4 40.6 7 32 7 21V9z" fill="#1b2027" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/><path d="M24 12c1 5 8 8 8 15a8 8 0 0 1-16 0c0-3.5 2-6 4-7.5.2 3 1.6 5 3.6 5.5C22.4 20.5 22 16.5 24 12z" fill="url(#gF)"/><circle cx="24" cy="30" r="2.4" fill="#fff"/></symbol>
   <symbol id="i-detector" viewBox="0 0 24 24"><path d="M3 5h18"/><path d="M6 5v2a6 3 0 0 0 12 0V5"/><circle cx="12" cy="7.5" r="1"/><path d="M8 13.5a6 6 0 0 0 8 0M5.5 16.5a10 10 0 0 0 13 0M3 19.5a14 14 0 0 0 18 0"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M9 9h6v11a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20z"/><path d="M10.5 9V6h3v3M13.5 6h3l2.5-2.5M9 13h6"/><path d="M10.5 6C9 6 7 7 6.5 9.5"/></symbol>
   <symbol id="i-pump" viewBox="0 0 24 24"><rect x="2" y="10" width="10" height="8" rx="1.5"/><circle cx="16.5" cy="14" r="4"/><path d="M20.5 14H22M16.5 10V6h-3M5 10V7h4v3M2 21h20M16.5 14l1.8-1.8"/></symbol>
-  <symbol id="i-cctv" viewBox="0 0 24 24"><path d="M3 8.5 15.5 5l2 6.5L5 15z"/><path d="M17 7.5l4-1.2v5.5l-3.3 1"/><path d="M8 14.2 7 18H3.5M3.5 15.5v5"/><circle cx="7" cy="10" r=".6"/></symbol>
+  <symbol id="i-cctv" viewBox="0 0 24 24"><path d="M3 8.5 15.5 5l2 6.5L5 15z"/><path d="M17 7.5l4-1.2v5.5l-3.3 1"/><path d="M8 14.2 7 18H3.5M3.5 15.5v5"/></symbol>
   <symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4z"/><path d="M15 3v5h5"/><path d="M8 17l3-6 3 6M9 15h4M8 8h4"/></symbol>
   <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M9.5 9l1.8 1.8L14.8 7"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V18h6v-2.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/></symbol>
-  <symbol id="i-shieldok" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.5 8.8-8 10.5-4.5-1.7-8-5.5-8-10.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.5 8.8-8 10.5-4.5-1.7-8-5.5-8-10.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 20c0-9 5-15 15-16-1 10-6.5 15-15 16z"/><path d="M5 20 14 11"/></symbol>
-  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18M11 13v2h2v-2"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21.5 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.6 3.7 2 2 0 0 1 3.6 1.5h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7.5 9.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-  <symbol id="i-wa" viewBox="0 0 32 32"><path stroke="none" fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 9a6 6 0 0 1-8.5 6.9l-6 6a2.1 2.1 0 0 1-3-3l6-6A6 6 0 0 1 15 4z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 32 32"><path stroke="none" fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.7-.5z"/></symbol>
 </svg>
 
-<!-- ================= NAV ================= -->
-<style>
-.nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav-h);display:flex;align-items:center;transition:background .3s,box-shadow .3s}
-.nav.scrolled,.nav.menu-open{background:rgba(255,255,255,.97);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.08)}
-.nav.scrolled .logo b,.nav.menu-open .logo b{color:var(--navy)}
-.nav.scrolled .logo small,.nav.menu-open .logo small{color:var(--orange)}
-.nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.menu{display:flex;align-items:center;gap:.3rem;list-style:none}
-.menu a{display:block;padding:.55rem .85rem;border-radius:8px;font-weight:500;font-size:.95rem;color:#fff;transition:color .2s}
-.nav.scrolled .menu a{color:var(--text)}
-.menu a:hover,.menu a.active{color:var(--orange)!important}
-.menu .btn{margin-left:.5rem;color:#fff!important;padding:.7rem 1.3rem}
-.burger{display:none;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.14);position:relative;transition:background .3s}
-.nav.scrolled .burger,.nav.menu-open .burger{background:var(--bg)}
-.burger span{position:absolute;left:12px;right:12px;height:2px;background:#fff;transition:transform .3s,opacity .3s,background .3s}
-.nav.scrolled .burger span,.nav.menu-open .burger span{background:var(--dark)}
-.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-@media (max-width:900px){
-  .burger{display:block}
-  .menu{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:.5rem 1.25rem 1.5rem;box-shadow:0 20px 30px rgba(0,0,0,.12);transform:translateY(-8px);opacity:0;visibility:hidden;transition:transform .3s ease,opacity .3s,visibility .3s;max-height:calc(100svh - var(--nav-h));overflow:auto}
-  .menu.open{transform:none;opacity:1;visibility:visible}
-  .menu a{color:var(--text)!important;padding:.95rem .5rem;font-size:1.05rem;border-bottom:1px solid var(--line);border-radius:0}
-  .menu .btn{margin:1.1rem 0 0;border-radius:999px;border:0;padding:.9rem}
-}
-@media (max-width:640px){:root{--nav-h:64px}.logo svg{width:36px;height:36px}.logo b{font-size:1.6rem}}
-</style>
-<header class="nav" id="nav">
-  <div class="container">
-    <a href="#inicio" class="logo" aria-label="DEMO, ir al inicio">
-      <svg aria-hidden="true"><use href="#logo"/></svg>
-      <span><b>DEMO</b><small>SECURITY &amp; FIRE</small></span>
-    </a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-    <ul class="menu" id="menu">
-      <li><a href="#inicio" class="active">Inicio</a></li>
-      <li><a href="#nosotros">Nosotros</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#proyectos">Proyectos</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-      <li><a href="#contacto" class="btn btn-primary" data-quote>Cotizar</a></li>
-    </ul>
-  </div>
-</header>
-
 <main>
-<!-- ================= HERO ================= -->
+<!-- ============ 01 INICIO ============ -->
 <style>
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--navy);padding:calc(var(--nav-h) + 2.5rem) 0 4.5rem;isolation:isolate}
-.blobs{position:absolute;inset:-10%;z-index:-1;filter:blur(70px);opacity:.85}
-.blobs i{position:absolute;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
-.blobs i:nth-child(1){width:46vmax;height:46vmax;background:#ff5a1f;left:48%;top:-12%;opacity:.55}
-.blobs i:nth-child(2){width:38vmax;height:38vmax;background:#1f6fe0;left:-12%;top:30%;opacity:.6;animation-duration:26s;animation-delay:-6s}
-.blobs i:nth-child(3){width:30vmax;height:30vmax;background:#e63b2e;left:62%;top:55%;opacity:.4;animation-duration:30s;animation-delay:-12s}
-@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(3vmax,-2vmax) scale(1.05)}100%{transform:translate(-2vmax,2vmax) scale(.97)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 30% 50%,#000 20%,transparent 75%)}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
-.hero h1{color:#fff;font-size:clamp(2.2rem,5.6vw,4rem);font-weight:800;max-width:15ch;margin:.8rem 0 1rem}
-.hero h1 span{color:var(--amber)}
-.hero .eyebrow{color:var(--amber)}
-.hero p{max-width:52ch;font-size:clamp(1rem,1.8vw,1.12rem);color:rgba(255,255,255,.85)}
-.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
-.hero-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.2rem}
-.hero-badges span{font-size:.8rem;padding:.4rem .85rem;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
-.hero-art{position:relative;width:min(100%,440px);aspect-ratio:1;margin-inline:auto}
-.hero-art .big{position:absolute;inset:14%;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
-.hero-art .ring{position:absolute;inset:3%;border:1.5px dashed rgba(255,255,255,.22);border-radius:50%;animation:spin 60s linear infinite}
-.hero-art .chip{position:absolute;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;animation:float 6s ease-in-out infinite}
-.hero-art .chip .ico{font-size:30px;color:#fff}
-.hero-art .chip:nth-of-type(1){left:0;top:16%}
-.hero-art .chip:nth-of-type(2){right:2%;top:8%;animation-delay:-2s}
-.hero-art .chip:nth-of-type(3){right:0;bottom:16%;animation-delay:-4s}
-.hero-art .chip:nth-of-type(4){left:6%;bottom:6%;animation-delay:-3s}
-@keyframes float{50%{transform:translateY(-10px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-.scroll-hint{position:absolute;left:50%;bottom:1.4rem;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.5);border-radius:14px}
-.scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
-@keyframes wheel{to{transform:translateY(12px);opacity:0}}
-@media (max-width:900px){
-  .hero-grid{grid-template-columns:1fr}
-  .hero-art{width:min(70vw,300px);order:-1;margin:0 auto -.5rem}
-  .hero-art .chip{width:50px;height:50px;border-radius:14px}
-  .hero-art .chip .ico{font-size:24px}
-}
-@media (max-width:640px){
-  .hero{padding-bottom:3.5rem}
-  .hero-art{width:min(62vw,240px)}
-  .hero-cta .btn{flex:1 1 100%}
-  .scroll-hint{display:none}
-}
-@media (max-height:700px) and (max-width:900px){.hero-art{display:none}}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(60% 50% at 50% 110%,rgba(255,90,20,.55),transparent 70%),
+  radial-gradient(40% 40% at 85% 0%,rgba(47,132,255,.22),transparent 70%),
+  radial-gradient(35% 35% at 10% 30%,rgba(255,122,26,.12),transparent 70%),#07090c;animation:breathe 14s ease-in-out infinite alternate}
+@keyframes breathe{to{filter:hue-rotate(-8deg) brightness(1.08)}}
+.hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 55%,#000 15%,transparent 72%);transform:perspective(700px) rotateX(55deg) translateY(30%) scale(1.8);transform-origin:50% 100%}
+#embers{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero-top{display:flex;justify-content:center;padding-top:1.6rem}
+.brand{display:inline-flex;align-items:center;gap:.55rem}
+.brand svg{width:34px;height:34px}
+.brand b{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:1.05rem;letter-spacing:.12em}
+.brand small{display:block;font-size:.55rem;letter-spacing:.32em;color:var(--muted);margin-top:.1rem}
+.hero-c{flex:1;display:grid;place-items:center;text-align:center;padding:3rem 0}
+.hero h1{font-size:clamp(1.6rem,8.6vw,7rem);max-width:13ch;margin-inline:auto;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.hero h1 .ac{color:var(--accent)}
+.hero p{max-width:46ch;margin:1.4rem auto 0;color:#c9ced6;font-size:clamp(.95rem,1.6vw,1.1rem)}
+.hero-cta{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.strip{border-top:1px solid var(--line);padding:1.1rem 0 5.5rem;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.strip-t{display:flex;gap:3.2rem;width:max-content;animation:marq 38s linear infinite}
+.strip span{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--display);font-stretch:110%;font-weight:600;font-size:.85rem;letter-spacing:.14em;color:rgba(255,255,255,.55);text-transform:uppercase;white-space:nowrap}
+.strip span .ico{font-size:1.25rem;color:var(--accent)}
+@keyframes marq{to{transform:translateX(-50%)}}
 </style>
-<section class="hero" id="inicio">
-  <div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="container hero-grid">
+<section class="hero" id="inicio" data-label="Inicio">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="hero-top"><a href="#inicio" class="brand" aria-label="DEMO inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>DEMO</b><small>SECURITY &amp; FIRE</small></span></a></div>
+  <div class="hero-c wrap">
     <div>
-      <span class="eyebrow">DEMO · Perú</span>
-      <h1>Seguridad <span>&amp;</span> Prevención contra incendios</h1>
-      <p>Detección, extinción, motobombas y CCTV bajo normas NFPA.</p>
-      <div class="hero-cta">
-        <a href="#contacto" class="btn btn-primary" data-quote>Solicitar cotización</a>
-        <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
-      </div>
-      <div class="hero-badges"><span>+17 años de experiencia</span><span>Normas NFPA</span><span>Personal certificado</span></div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="ring"></div>
-      <svg class="big"><use href="#logo"/></svg>
-      <span class="chip"><svg class="ico"><use href="#i-detector"/></svg></span>
-      <span class="chip"><svg class="ico"><use href="#i-cctv"/></svg></span>
-      <span class="chip"><svg class="ico"><use href="#i-ext"/></svg></span>
-      <span class="chip"><svg class="ico"><use href="#i-pump"/></svg></span>
+      <h1 class="disp" id="heroTitle"><span data-split>Protegemos lo que</span> <span class="ac" data-split>más valoras.</span></h1>
+      <p class="rv">Seguridad electrónica y prevención de incendios en Perú, bajo normas NFPA.</p>
+      <div class="hero-cta rv"><a href="#contacto" class="btn btn-a">Cotizar proyecto <svg class="ico"><use href="#i-arrow"/></svg></a><a href="#servicios" class="btn btn-o">Ver servicios</a></div>
     </div>
   </div>
-  <a href="#nosotros" class="scroll-hint" aria-label="Bajar a Nosotros"></a>
+  <div class="strip" aria-label="Normas y especialidades"><div class="strip-t" id="strip"></div></div>
 </section>
 
-<!-- ================= NOSOTROS ================= -->
+<!-- ============ 02 SERVICIOS ============ -->
 <style>
-.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
-.scene{position:relative;border-radius:var(--radius);background:linear-gradient(160deg,#e9f1fe,#fdf1e9);box-shadow:var(--shadow);overflow:hidden}
-.scene svg{width:100%;height:auto}
-.scene .exp{position:absolute;right:14px;bottom:14px;background:var(--orange);color:#fff;padding:.8rem 1.1rem;border-radius:14px;box-shadow:var(--shadow);text-align:center;line-height:1.1}
-.scene .exp b{display:block;font-size:1.8rem}
-.scene .exp small{font-size:.72rem}
-.wave{animation:pulse 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
-.wave:nth-of-type(2){animation-delay:.8s}
-@keyframes pulse{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
-.stat{background:var(--bg);border-radius:14px;padding:1.1rem .6rem;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.stat b{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--blue);font-weight:800;line-height:1.1}
-.stat span{font-size:.78rem;color:var(--muted)}
-#aboutModal .art,#svcModal .art{aspect-ratio:auto;height:clamp(140px,26vw,200px)}
-.mv{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}
-.mv article{background:var(--bg);border-radius:14px;padding:1.1rem}
-.mv h4{display:flex;align-items:center;gap:.5rem;color:var(--dark);margin-bottom:.4rem}
-.mv h4 .ico{font-size:22px;color:var(--orange)}
-.mv p{font-size:.92rem}
-@media (max-width:900px){.about{grid-template-columns:1fr}.scene{max-width:560px;width:100%;margin-inline:auto}}
-@media (max-width:640px){.stats{gap:.5rem}.mv{grid-template-columns:1fr}.about .btn-outline{width:100%}}
-@media (max-width:340px){.stats{grid-template-columns:1fr}}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(1.8rem,4vw,3rem)}
+.sec-head .h2{max-width:16ch}
+.sec-head p{max-width:36ch}
+.panel{position:relative;border-radius:var(--r);overflow:hidden;min-height:clamp(540px,78vh,720px);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);isolation:isolate}
+.pbg{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .7s ease}
+.pbg.on{opacity:1}
+.pbg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(0,0,0,.82))}
+.pbg .ico{position:absolute;right:6%;top:50%;transform:translateY(-58%) scale(.96);font-size:clamp(200px,26vw,380px);stroke-width:.55;color:rgba(255,255,255,.9);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pbg.on .ico{transform:translateY(-58%) scale(1)}
+.b1{background:radial-gradient(70% 80% at 80% 30%,#ff7a1a,#7a1f06 55%,#140805)}
+.b2{background:radial-gradient(70% 80% at 80% 30%,#ff4b3a,#6e0d14 55%,#120507)}
+.b3{background:radial-gradient(70% 80% at 80% 30%,#2f84ff,#0b2f6b 55%,#060b16)}
+.b4{background:radial-gradient(70% 80% at 80% 30%,#4c6d93,#16263b 55%,#07090d)}
+.b5{background:radial-gradient(70% 80% at 80% 30%,#ffb020,#7a4306 55%,#140b03)}
+.ptop{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;padding:clamp(1.2rem,3vw,2rem)}
+.ptop .brand-s{font-family:var(--display);font-stretch:125%;font-weight:700;font-size:.8rem;letter-spacing:.22em}
+.pnum{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(2rem,4vw,3rem);color:rgba(255,255,255,.85);line-height:1}
+.pcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 1.6rem;padding:0 clamp(1.2rem,3vw,2rem) clamp(1.2rem,3vw,2rem)}
+.pcol{text-align:left;padding-top:1rem;border-top:1px solid rgba(255,255,255,.28);position:relative;display:flex;flex-direction:column}
+.pcol::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:var(--accent);transition:width .6s ease}
+.pcol.on::before{width:100%}
+.pcol h3{font-size:.95rem;font-weight:600;line-height:1.3;opacity:.7;transition:opacity .3s}
+.pcol.on h3,.pcol:hover h3{opacity:1}
+.pcol .pd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s ease}
+.pcol.on .pd{grid-template-rows:1fr}
+.pcol .pd>div{overflow:hidden}
+.pcol .pd p{font-size:.84rem;color:#d4d8de;margin-top:.6rem}
+.pcol .pd .norms{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
+.norms span{font-size:.68rem;font-weight:600;letter-spacing:.06em;padding:.22rem .55rem;border-radius:999px;border:1px solid rgba(255,255,255,.3)}
+@media (max-width:900px){
+  .pcols{grid-template-columns:1fr;gap:0}
+  .pcol{padding:.9rem 0}
+  .pcol h3{font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .pcol h3::after{content:"+";font-size:1.3rem;font-weight:400;transition:transform .3s}
+  .pcol.on h3::after{transform:rotate(45deg)}
+  .pbg .ico{top:19%;right:50%;transform:translate(50%,-50%) scale(.96);font-size:min(36vw,160px);opacity:.6}
+  .panel{min-height:600px}
+  .pbg.on .ico{transform:translate(50%,-50%) scale(1)}
+}
 </style>
-<section class="section" id="nosotros">
-  <div class="container">
+<section class="sec" id="servicios" data-label="Servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="disp h2" data-split>Servicios de seguridad e incendios</h2>
+      <p class="muted rv">Instalación y mantenimiento de sistemas de detección, extinción y seguridad electrónica de última generación.</p>
+    </div>
+    <div class="panel rv" id="svcPanel">
+      <div id="svcBgs"></div>
+      <div class="ptop"><span class="brand-s">DEMO · SERVICIOS</span><span class="pnum" id="svcNum">01</span></div>
+      <div class="pcols" id="svcCols"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 NOSOTROS ============ -->
+<style>
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,5rem);align-items:end}
+.about p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#c9ced6;max-width:52ch;margin-top:1.5rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(2.5rem,6vw,4rem)}
+.stat{padding:1.6rem 1rem;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(2rem,6vw,4.4rem);line-height:1;color:var(--ink)}
+.stat b i{font-style:normal;color:var(--accent)}
+.stat b span{display:inline;margin:0;font-size:inherit;letter-spacing:inherit;color:inherit;text-transform:none}
+.stat>span{display:block;margin-top:.5rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:clamp(2rem,5vw,3rem)}
+.mv article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.3rem,3vw,2rem);display:flex;flex-direction:column;gap:.6rem}
+.mv h3{font-family:var(--display);font-stretch:125%;font-weight:700;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:.6rem}
+.mv h3 .ico{font-size:1.3rem;color:var(--accent)}
+.mv p{color:var(--muted);font-size:.95rem}
+@media (max-width:900px){.about{grid-template-columns:1fr;align-items:start}.mv{grid-template-columns:1fr}}
+@media (max-width:480px){.stat{padding:1.2rem .3rem}.stat span{font-size:.62rem;letter-spacing:.06em}}
+</style>
+<section class="sec" id="nosotros" data-label="Nosotros" style="background:var(--bg2)">
+  <div class="wrap">
     <div class="about">
-      <div class="scene reveal">
-        <!-- Ilustración propia: edificio protegido por DEMO -->
-        <svg viewBox="0 0 400 340" role="img" aria-label="Ilustración de un edificio protegido con detector de humo, cámara de seguridad, rociadores y extintor">
-          <circle cx="320" cy="70" r="38" fill="#ffd9c2"/>
-          <path d="M0 290h400v50H0z" fill="#d7e3f4"/>
-          <rect x="70" y="70" width="190" height="220" rx="6" fill="#0d3f8a"/>
-          <rect x="70" y="70" width="190" height="22" rx="6" fill="#0a2a5c"/>
-          <g fill="#7fb0ff" opacity=".9">
-            <rect x="92" y="108" width="34" height="28" rx="3"/><rect x="148" y="108" width="34" height="28" rx="3"/><rect x="204" y="108" width="34" height="28" rx="3" fill="#ffb020"/>
-            <rect x="92" y="156" width="34" height="28" rx="3"/><rect x="148" y="156" width="34" height="28" rx="3" fill="#ffb020"/><rect x="204" y="156" width="34" height="28" rx="3"/>
-            <rect x="92" y="204" width="34" height="28" rx="3" fill="#ffb020"/><rect x="204" y="204" width="34" height="28" rx="3"/>
-          </g>
-          <rect x="145" y="240" width="40" height="50" rx="3" fill="#0a2a5c"/>
-          <!-- detector de humo con ondas -->
-          <g transform="translate(150 40)"><rect x="-22" y="-4" width="44" height="10" rx="5" fill="#fff" stroke="#0a2a5c" stroke-width="2"/><circle cx="0" cy="1" r="2.5" fill="#e63b2e"/>
-            <path class="wave" d="M-30 14a36 18 0 0 0 60 0" fill="none" stroke="#ff6a24" stroke-width="3" stroke-linecap="round"/>
-            <path class="wave" d="M-40 22a48 24 0 0 0 80 0" fill="none" stroke="#ff6a24" stroke-width="3" stroke-linecap="round"/></g>
-          <!-- cámara CCTV -->
-          <g transform="translate(262 100)"><rect x="0" y="-4" width="8" height="18" fill="#0a2a5c"/><path d="M8 0l44 8-4 18-44-8z" fill="#fff" stroke="#0a2a5c" stroke-width="2"/><circle cx="46" cy="16" r="4" fill="#1f6fe0"/>
-            <path d="M54 20l60 30-60 10z" fill="#1f6fe0" opacity=".15"/></g>
-          <!-- rociadores -->
-          <g fill="#e63b2e"><circle cx="109" cy="96" r="3"/><circle cx="221" cy="96" r="3"/></g>
-          <g stroke="#7fd3ff" stroke-width="2" stroke-linecap="round" opacity=".9"><path d="M104 101l-4 6M109 102v7M114 101l4 6"/><path d="M216 101l-4 6M221 102v7M226 101l4 6"/></g>
-          <!-- extintor -->
-          <g transform="translate(300 222)"><rect x="0" y="12" width="26" height="56" rx="8" fill="#e63b2e"/><rect x="5" y="2" width="16" height="12" rx="2" fill="#0a2a5c"/><path d="M21 6h14l6-6" stroke="#0a2a5c" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="0" y="34" width="26" height="10" fill="#fff" opacity=".85"/></g>
-          <!-- escudo -->
-          <g transform="translate(22 222) scale(1.3)"><use href="#logo" width="48" height="48"/></g>
-        </svg>
-        <div class="exp"><b>17+</b><small>años de<br>experiencia</small></div>
+      <div>
+        <span class="kicker rv">Nosotros</span>
+        <h2 class="disp h2" style="margin-top:1rem" data-split>Experiencia que protege vidas.</h2>
       </div>
-      <div class="reveal">
-        <span class="eyebrow">Sobre nosotros</span>
-        <h2>¿Quiénes somos?</h2>
-        <p class="lead">Protegemos vidas, hogares y negocios con seguridad electrónica y prevención de incendios en todo Perú.</p>
-        <div class="stats">
-          <div class="stat"><b data-count="350">+350</b><span>Clientes satisfechos</span></div>
-          <div class="stat"><b data-count="59">+59</b><span>Proyectos completados</span></div>
-          <div class="stat"><b data-count="17">+17</b><span>Años de experiencia</span></div>
-        </div>
-        <button class="btn btn-outline" data-about>Conocer más <svg class="ico"><use href="#i-arrow"/></svg></button>
+      <p class="lead rv">En EMPRESA DEMO S.A.C. diseñamos, implementamos y mantenemos sistemas de seguridad integral con personal capacitado y certificado, para proteger vidas humanas, hogares y negocios.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b><i>+</i><span data-count="350">350</span></b><span>Clientes satisfechos</span></div>
+      <div class="stat"><b><i>+</i><span data-count="59">59</span></b><span>Proyectos completados</span></div>
+      <div class="stat"><b><i>+</i><span data-count="17">17</span></b><span>Años de experiencia</span></div>
+    </div>
+    <div class="mv">
+      <article class="rv"><h3><svg class="ico"><use href="#i-shield"/></svg>Misión</h3><p>Brindar soluciones integrales en seguridad electrónica y prevención de incendios, con tecnología avanzada, enfoque personalizado y servicios confiables que superen las expectativas.</p></article>
+      <article class="rv"><h3><svg class="ico"><use href="#i-bulb"/></svg>Visión</h3><p>Ser reconocidos como líderes del sector en Perú, innovando constantemente con soluciones de seguridad que marquen la diferencia.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 PILARES (lista interactiva) ============ -->
+<style>
+.list{border-top:1px solid var(--line)}
+.li{position:relative;display:grid;grid-template-columns:3rem minmax(0,1fr) minmax(0,.8fr) 120px 2.5rem;gap:1.5rem;align-items:center;padding:clamp(1.1rem,2.4vw,1.6rem) 0;border-bottom:1px solid var(--line);cursor:default}
+.li .n{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.li h3{font-family:var(--display);font-stretch:112%;font-weight:600;font-size:clamp(1.3rem,3.2vw,2.4rem);line-height:1.1;transition:color .3s,transform .4s}
+.li p{font-size:.85rem;color:var(--muted);line-height:1.45}
+.li .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.li .bar i{display:block;height:100%;width:30%;background:var(--accent);transition:width .6s ease}
+.li .ico{font-size:1.4rem;color:var(--accent);justify-self:end}
+.li:hover h3,.li.on h3{color:var(--accent);transform:translateX(8px)}
+.li:hover .bar i,.li.on .bar i{width:100%}
+.peek{position:fixed;left:0;top:0;z-index:30;width:230px;aspect-ratio:4/3;border-radius:14px;pointer-events:none;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s;display:grid;place-items:center;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek .ico{font-size:96px;stroke-width:.9;color:#fff;position:relative}
+@media (hover:none),(max-width:900px){.peek{display:none}}
+@media (max-width:900px){
+  .li{grid-template-columns:2rem minmax(0,1fr) 2rem;gap:.4rem 1rem}
+  .li p{grid-column:2/3}
+  .li .bar{grid-column:2/3}
+  .li .ico{grid-row:1;grid-column:3}
+}
+</style>
+<section class="sec" id="pilares" data-label="Pilares">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="disp h2" data-split>Nuestros pilares</h2>
+      <p class="muted rv">Los valores que guían cada instalación, inspección y mantenimiento.</p>
+    </div>
+    <div class="list" id="pillars"></div>
+  </div>
+  <div class="peek" id="peek"></div>
+</section>
+
+<!-- ============ 05 PROYECTOS ============ -->
+<style>
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.vid{position:relative;aspect-ratio:16/10;border-radius:var(--r);overflow:hidden;background:radial-gradient(80% 80% at 70% 20%,#3a1a08,#0e1014);border:1px solid var(--line);width:100%;text-align:left}
+.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.3) brightness(.7);transition:transform 1s ease,filter .5s}
+.vid:hover img{transform:scale(1.05);filter:none}
+.vid .pix{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1fr);z-index:2;pointer-events:none}
+.vid .pix i{background:var(--bg);transition:opacity .5s}
+.vid.in .pix i{opacity:0}
+.vid .cap{position:absolute;inset:auto 0 0 0;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;padding:1.3rem;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.vid .cap small{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vid .cap b{font-family:var(--display);font-stretch:115%;font-size:1.15rem}
+.vid .play{width:58px;height:58px;border-radius:50%;background:var(--accent);color:#120800;display:grid;place-items:center;flex:none;transition:transform .3s}
+.vid:hover .play{transform:scale(1.1)}
+.vid .play .ico{font-size:24px;margin-left:3px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin-top:1.2rem}
+.gal:empty{display:none}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+@media (max-width:700px){.vids{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec" id="proyectos" data-label="Proyectos" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="disp h2" data-split>Proyectos en acción</h2>
+      <p class="muted rv">Mira algunos de nuestros trabajos de instalación y puesta en marcha.</p>
+    </div>
+    <div class="vids" id="videos"></div>
+    <div class="gal" id="gallery"></div>
+  </div>
+</section>
+
+<!-- ============ 06 ZONA ============ -->
+<style>
+.zone{position:relative;border-radius:var(--r);overflow:hidden;min-height:clamp(480px,70vh,640px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:2rem;padding:clamp(1.4rem,4vw,3rem);border:1px solid var(--line);isolation:isolate;background:radial-gradient(60% 70% at 25% 100%,rgba(255,106,26,.35),transparent 70%),radial-gradient(50% 60% at 100% 0%,rgba(47,132,255,.25),transparent 70%),#0d1015}
+.zone::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.2px);background-size:22px 22px;mask-image:radial-gradient(ellipse at 30% 60%,#000,transparent 75%)}
+.zone h2{font-size:clamp(2.2rem,6vw,4.8rem);text-transform:none;font-stretch:115%}
+.zone p{color:#c9ced6;max-width:42ch;margin-top:1rem}
+.mapc{background:rgba(20,24,30,.85);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.mapc iframe{display:block;width:100%;height:230px;border:0;filter:grayscale(.2) contrast(1.05)}
+.mapc a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.1rem;font-size:.85rem}
+.mapc a .ico{font-size:1.1rem;color:var(--accent)}
+@media (max-width:800px){.zone{grid-template-columns:1fr;align-items:start}}
+</style>
+<section class="sec" id="zona" data-label="Zona">
+  <div class="wrap">
+    <div class="zone rv">
+      <div>
+        <span class="kicker">Dónde estamos</span>
+        <h2 class="disp" style="margin-top:1rem" data-split>Desde Lima, para el Perú.</h2>
+        <p>Atendemos proyectos de seguridad electrónica y prevención de incendios para hogares, comercios e industrias.</p>
+      </div>
+      <div class="mapc">
+        <iframe title="Ubicación en el Lima, Perú" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Lima,%20Per%C3%BA&z=14&output=embed"></iframe>
+        <a href="https://www.google.com/maps/search/?api=1&query=Lima%2C+Per%C3%BA" target="_blank" rel="noopener"><span>Lima, Perú</span><svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-</section>
-
-<!-- ================= PILARES ================= -->
-<style>
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem;text-align:left}
-.pillar{position:relative;overflow:hidden;border-radius:var(--radius);padding:1.6rem 1.4rem;color:#fff;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow);transition:transform .3s}
-.pillar:hover{transform:translateY(-6px)}
-.pillar .ico{position:absolute;right:-14px;top:-14px;font-size:130px;stroke-width:1.2;opacity:.18;transition:transform .5s}
-.pillar:hover .ico{transform:rotate(-8deg) scale(1.06)}
-.pillar .badge{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;margin-bottom:auto}
-.pillar .badge .ico{position:static;font-size:28px;opacity:1;stroke-width:1.8}
-.pillar h3{color:#fff;font-size:1.12rem;margin-top:1.4rem}
-.p1{background:linear-gradient(150deg,#ff7a2f,#e63b2e)}
-.p2{background:linear-gradient(150deg,#2f84ff,#0d3f8a)}
-.p3{background:linear-gradient(150deg,#22364f,#0d1726)}
-.p4{background:linear-gradient(150deg,#1fa874,#0b6b4b)}
-@media (max-width:1024px){.pillars{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.pillars{gap:.7rem}.pillar{min-height:180px;padding:1.2rem 1rem}.pillar h3{font-size:.95rem}.pillar .badge{width:44px;height:44px}}
-@media (max-width:340px){.pillars{grid-template-columns:1fr}}
-</style>
-<section class="section bg-soft" id="pilares">
-  <div class="container center">
-    <span class="eyebrow">Nuestros pilares</span>
-    <h2>Lo que nos define</h2>
-    <div class="pillars" id="pillars"></div>
   </div>
 </section>
 
-<!-- ================= SERVICIOS ================= -->
+<!-- ============ 07 PREGUNTAS ============ -->
 <style>
-.services{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.4rem;margin-top:2.5rem}
-.services>.card{grid-column:span 2}
-.services .art{aspect-ratio:auto;height:180px}
-.services>.card:nth-child(4),.services>.card:nth-child(5){grid-column:span 3}
-@media (max-width:1024px){.services{grid-template-columns:1fr 1fr}.services>.card,.services>.card:nth-child(4){grid-column:auto}.services>.card:nth-child(5){grid-column:1/-1;flex-direction:row}.services>.card:nth-child(5) .art{width:42%;height:auto;min-height:160px;flex:none}}
-@media (max-width:640px){.services{gap:.7rem}.services .art{height:120px}.services .art .ico{font-size:52px}.card .body{padding:.9rem;gap:.3rem}.card h3{font-size:.92rem}.card .tags{display:none}.more{font-size:.85rem}.services>.card:nth-child(5) .art{width:40%;height:auto;min-height:120px}}
-@media (max-width:340px){.services{grid-template-columns:1fr}}
-.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;text-align:left;width:100%}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(13,23,38,.16)}
-.art{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden;color:#fff}
-.art::before,.art::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.22)}
-.art::before{width:70%;aspect-ratio:1;left:-15%;top:-30%}
-.art::after{width:45%;aspect-ratio:1;right:-8%;bottom:-25%;background:rgba(255,255,255,.08)}
-.art .ico{position:relative;z-index:1;font-size:clamp(64px,9vw,84px);stroke-width:1.3;filter:drop-shadow(0 8px 14px rgba(0,0,0,.25));transition:transform .5s}
-.card:hover .art .ico{transform:scale(1.08) rotate(-4deg)}
-.a-orange{background:linear-gradient(135deg,#ff8a3d,#e63b2e)}
-.a-red{background:linear-gradient(135deg,#f0553f,#a51f2b)}
-.a-blue{background:linear-gradient(135deg,#2f84ff,#0d3f8a)}
-.a-navy{background:linear-gradient(135deg,#29466e,#0d1726)}
-.a-amber{background:linear-gradient(135deg,#ffbf3d,#f07a1a)}
-.card .body{padding:1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
-.card h3{font-size:1.12rem;min-height:2.6em}
-.card p{color:var(--muted);font-size:.93rem}
-.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
-.tags span{font-size:.72rem;font-weight:600;color:var(--blue-d);background:#e8f0fc;padding:.25rem .6rem;border-radius:999px}
-.more{margin-top:auto;padding-top:.6rem;font-weight:600;color:var(--orange);display:inline-flex;align-items:center;gap:.35rem}
-.more .ico{transition:transform .25s}
-.card:hover .more .ico{transform:translateX(4px)}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,5vw,4rem);background:linear-gradient(160deg,#171b21,#101318);border:1px solid var(--line);border-radius:calc(var(--r) + 6px);padding:clamp(1.4rem,4vw,3rem)}
+.faq .left{display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.faq h2{font-size:clamp(1.7rem,3.4vw,2.9rem)}
+.q{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025);transition:border-color .3s,background .3s}
+.q+.q{margin-top:.7rem}
+.q.on{border-color:rgba(255,122,26,.5);background:rgba(255,122,26,.05)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.05rem 1.1rem;text-align:left;font-weight:600;font-size:.98rem}
+.q .qi{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:background .3s,color .3s,border-color .3s}
+.q .qi .ico{font-size:1.05rem}
+.q.on .qi{background:var(--accent);color:#120800;border-color:var(--accent)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.q.on .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding:0 1.1rem 1.1rem;color:#c3c8d0;font-size:.93rem}
+@media (max-width:900px){.faq{grid-template-columns:1fr}}
 </style>
-<section class="section" id="servicios">
-  <div class="container">
-    <div class="center">
-      <span class="eyebrow">Servicios</span>
-      <h2>Soluciones integrales de seguridad</h2>
-      <p class="lead">Toca un servicio para ver el detalle.</p>
+<section class="sec" id="preguntas" data-label="Preguntas" style="padding-top:0">
+  <div class="wrap">
+    <div class="faq rv">
+      <div class="left">
+        <div><span class="kicker">Lo que más nos consultan</span><h2 class="disp" style="margin-top:1rem" data-split>Preguntas frecuentes</h2></div>
+        <a href="#contacto" class="btn btn-o" style="align-self:flex-start;white-space:normal">¿Otra consulta? Escríbenos <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div id="faqList"></div>
     </div>
-    <div class="services" id="services"></div>
   </div>
 </section>
 
-<!-- ================= PROYECTOS ================= -->
+<!-- ============ 08 CONTACTO ============ -->
 <style>
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.5rem}
-.gallery:empty{display:none}
-.gallery button{border-radius:12px;overflow:hidden;aspect-ratio:1;background:var(--line)}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.gallery button:hover img{transform:scale(1.08)}
-.videos{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:3rem}
-.video{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:linear-gradient(135deg,var(--navy),#1a3e70);box-shadow:var(--shadow);color:#fff;width:100%}
-.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .3s}
-.video:hover img{opacity:.95}
-.video .play{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:.7rem}
-.video .play span{width:72px;height:72px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,106,36,.3);transition:transform .3s}
-.video:hover .play span{transform:scale(1.1)}
-.video .play .ico{font-size:30px;margin-left:4px}
-.video .play em{font-style:normal;font-weight:600;font-size:.9rem;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media (max-width:1024px){.gallery{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.gallery{grid-template-columns:repeat(2,1fr)}.videos{grid-template-columns:1fr}}
-</style>
-<section class="section bg-soft" id="proyectos">
-  <div class="container">
-    <div class="center">
-      <span class="eyebrow">Proyectos</span>
-      <h2>Nuestros proyectos</h2>
-      <p class="lead">Algunos de nuestros trabajos en video.</p>
-    </div>
-    <div class="gallery" id="gallery"></div>
-    <div class="videos" id="videos"></div>
-  </div>
-</section>
-
-<!-- ================= CONTACTO ================= -->
-<style>
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem;align-items:stretch}
-.info{background:linear-gradient(150deg,var(--blue-d),var(--navy));color:#fff;border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.2rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem;position:relative;overflow:hidden}
-.info::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,106,36,.18);filter:blur(10px)}
-.info h3{color:#fff;font-size:1.3rem}
-.info .row{display:flex;gap:.9rem;align-items:center;position:relative;z-index:1}
-.info .ic{width:46px;height:46px;flex:none;border-radius:12px;background:rgba(255,255,255,.14);display:grid;place-items:center}
-.info .ic .ico{font-size:22px}
-.info small{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
-.info strong{font-weight:600;overflow-wrap:anywhere}
-.info a.row:hover strong{color:var(--amber)}
-form{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(1.4rem,3vw,2.2rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-form h3{grid-column:1/-1;font-size:1.25rem}
-form .note{grid-column:1/-1;font-size:.85rem;color:var(--muted);margin-top:-.5rem}
-.field{display:grid;gap:.35rem}
-.field.full{grid-column:1/-1}
-label{font-size:.85rem;font-weight:500}
-input,select,textarea{font:inherit;font-size:16px;width:100%;padding:.8rem 1rem;border:1.5px solid #d6dde6;border-radius:10px;background:#fbfcfe;transition:border-color .2s,box-shadow .2s;color:var(--text)}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,111,224,.14)}
-input:user-invalid,textarea:user-invalid{border-color:#d93025}
-textarea{min-height:100px;resize:vertical;height:100%}
-.field.grow{align-content:stretch;grid-template-rows:auto 1fr}
-form{grid-template-rows:auto auto auto 1fr auto}
-form .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.7rem}
-form .actions .btn{flex:1 1 200px}
-.map{margin-top:2rem;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);height:clamp(260px,32vw,400px);background:var(--line)}
-.maplink{display:flex;align-items:center;justify-content:center;gap:1rem;height:auto!important;padding:1.6rem;background:linear-gradient(135deg,var(--blue-d),var(--navy))!important;color:#fff}.maplink .ico{font-size:40px;color:var(--amber)}.maplink b{display:block;font-size:1.1rem}.maplink small{opacity:.8}.maplink:hover small{color:var(--amber)}
-.map iframe{width:100%;height:100%;border:0;display:block}
+.contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:stretch}
+.cinfo,.cform{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.4rem,3.5vw,2.4rem)}
+.cinfo{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;background:radial-gradient(80% 60% at 0% 100%,rgba(255,106,26,.22),transparent 70%),var(--card)}
+.cinfo h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+.rows{display:grid;gap:1rem}
+.row{display:flex;align-items:center;gap:1rem}
+.row .ic{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.row .ic .ico{font-size:1.2rem;color:var(--accent)}
+.row small{display:block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.row strong{font-weight:600;overflow-wrap:anywhere}
+a.row:hover strong{color:var(--accent)}
+.cform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr auto;gap:1rem}
+.cform h3{grid-column:1/-1;font-family:var(--display);font-stretch:115%;font-size:1.2rem}
+.f{display:grid;gap:.4rem;grid-template-rows:auto 1fr}
+.f.full{grid-column:1/-1}
+.f label{font-size:.8rem;color:var(--muted)}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;width:100%;color:var(--ink);background:#0f1216;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;transition:border-color .2s,box-shadow .2s}
+.f select option{background:#0f1216}
+.f textarea{min-height:110px;height:100%;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,122,26,.15)}
+.f input:user-invalid,.f textarea:user-invalid{border-color:#ef4444}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.7rem}
+.acts .btn{flex:1 1 200px}
+.btn-wa{background:#25d366;color:#04210f}
+.btn-wa:hover{background:#3be07b;transform:translateY(-2px)}
 @media (max-width:900px){.contact{grid-template-columns:1fr}}
-@media (max-width:640px){form{grid-template-columns:1fr}}
+@media (max-width:560px){.cform{grid-template-columns:1fr}}
 </style>
-<section class="section" id="contacto">
-  <div class="container">
-    <div class="center">
-      <span class="eyebrow">Contacto</span>
-      <h2>Pide tu cotización</h2>
-      <p class="lead">Respuesta rápida por WhatsApp.</p>
-    </div>
+<section class="sec" id="contacto" data-label="Contacto" style="padding-top:0">
+  <div class="wrap">
     <div class="contact">
-      <aside class="info reveal">
-        <h3>Hablemos</h3>
-        <div class="row"><span class="ic"><svg class="ico"><use href="#i-pin"/></svg></span><span><small>Dirección</small><strong>Lima, Perú</strong></span></div>
-        <a class="row" data-wa><span class="ic"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Celular / WhatsApp</small><strong class="phone"></strong></span></a>
-        <a class="row mail"><span class="ic"><svg class="ico"><use href="#i-mail"/></svg></span><span><small>Email</small><strong class="email"></strong></span></a>
-        <div class="socials" id="socialsInfo"></div>
-      </aside>
-      <form id="quoteForm" class="reveal" novalidate>
+      <div class="cinfo rv">
+        <div><span class="kicker">Contacto</span><h2 class="disp" style="margin-top:1rem" data-split>Pide tu cotización</h2><p class="muted" style="margin-top:1rem">Respuesta rápida por WhatsApp.</p></div>
+        <div class="rows">
+          <div class="row"><span class="ic"><svg class="ico"><use href="#i-pin"/></svg></span><span><small>Dirección</small><strong>Lima, Perú</strong></span></div>
+          <a class="row" data-wa><span class="ic"><svg class="ico"><use href="#i-phone"/></svg></span><span><small>Celular / WhatsApp</small><strong class="phone"></strong></span></a>
+          <a class="row mail"><span class="ic"><svg class="ico"><use href="#i-mail"/></svg></span><span><small>Email</small><strong class="email"></strong></span></a>
+        </div>
+      </div>
+      <form class="cform rv" id="quoteForm" novalidate>
         <h3>Escríbenos</h3>
-        <div class="field"><label for="f-name">Nombres *</label><input id="f-name" name="nombres" autocomplete="name" required></div>
-        <div class="field"><label for="f-phone">Teléfono *</label><input id="f-phone" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{7,15}"></div>
-        <div class="field full"><label for="f-subject">Servicio de interés</label><select id="f-subject" name="asunto"></select></div>
-        <div class="field full grow"><label for="f-msg">Mensaje *</label><textarea id="f-msg" name="mensaje" required placeholder="¿Qué necesitas proteger?"></textarea></div>
-        <div class="actions">
+        <div class="f"><label for="f-name">Nombres *</label><input id="f-name" name="nombres" autocomplete="name" required></div>
+        <div class="f"><label for="f-phone">Teléfono *</label><input id="f-phone" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ ]{7,15}"></div>
+        <div class="f full"><label for="f-subject">Servicio de interés</label><select id="f-subject" name="asunto"></select></div>
+        <div class="f full"><label for="f-msg">Mensaje *</label><textarea id="f-msg" name="mensaje" required placeholder="¿Qué necesitas proteger?"></textarea></div>
+        <div class="acts">
           <button type="submit" class="btn btn-wa"><svg class="ico"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
-          <button type="button" class="btn btn-primary" id="sendMail"><svg class="ico"><use href="#i-mail"/></svg>Enviar por email</button>
+          <button type="button" class="btn btn-o" id="sendMail"><svg class="ico"><use href="#i-mail"/></svg>Enviar por email</button>
         </div>
       </form>
     </div>
-    <a class="map reveal maplink" href="https://www.google.com/maps/search/?api=1&query=Lima%2C+Per%C3%BA" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pin"/></svg><span><b>Lima, Perú</b><small>Ver ubicación en Google Maps</small></span></a>
   </div>
 </section>
 </main>
 
-<!-- ================= FOOTER ================= -->
+<!-- ============ FOOTER ============ -->
 <style>
-footer{background:var(--dark);color:rgba(255,255,255,.72);padding:4rem 0 1.5rem}
-.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;align-items:start}
-footer h4{color:#fff;font-size:1rem;margin-bottom:1rem}
-footer ul{list-style:none;display:grid;gap:.6rem}
-footer ul a:hover{color:var(--orange)}
-footer .logo{margin-bottom:1rem}
-.socials{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;position:relative;z-index:1}
-.socials a{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:background .25s,transform .25s}
-.socials a:hover{background:var(--orange);transform:translateY(-3px)}
-.socials svg{width:20px;height:20px;fill:#fff}
-.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:3rem;padding-top:1.4rem;font-size:.85rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
-@media (max-width:1024px){.foot{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.foot{grid-template-columns:1fr}footer{padding-bottom:6rem}}
+footer{position:relative;overflow:hidden;padding:clamp(4rem,8vw,6rem) 0 0;background:radial-gradient(70% 60% at 50% 100%,rgba(255,90,20,.35),transparent 70%),linear-gradient(180deg,var(--bg),#0f1318);border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+footer h4{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;font-weight:600}
+footer ul{list-style:none;display:grid;gap:.5rem}
+footer ul a:hover{color:var(--accent)}
+.giant{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(6rem,30vw,26rem);line-height:.78;letter-spacing:-.03em;text-align:center;margin-top:clamp(2rem,6vw,4rem);background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.08) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;transform:translateY(12%)}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.78rem;color:var(--muted);padding:1rem 0 6rem;border-top:1px solid var(--line);position:relative;z-index:1;background:linear-gradient(180deg,transparent,var(--bg))}
+@media (max-width:800px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <footer>
-  <div class="container">
-    <div class="foot">
-      <div>
-        <a href="#inicio" class="logo"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>DEMO</b><small>SECURITY &amp; FIRE</small></span></a>
-        <div class="socials" id="socialsFoot"></div>
-      </div>
-      <div><h4>Páginas</h4><ul><li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
-      <div><h4>Servicios</h4><ul id="footServices"></ul></div>
-      <div><h4>Contacto</h4><ul><li>Lima, Perú</li><li><a data-wa class="phone"></a></li><li><a class="mail email"></a></li></ul></div>
-    </div>
-    <div class="copy"><span>© <span id="year"></span> EMPRESA DEMO S.A.C.</span><span>Seguridad &amp; Prevención</span></div>
+  <div class="wrap fgrid">
+    <div><a href="#inicio" class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>DEMO</b><small>SECURITY &amp; FIRE</small></span></a></div>
+    <div><h4>Menú</h4><ul id="footMenu"></ul></div>
+    <div><h4>Servicios</h4><ul id="footSvc"></ul></div>
+    <div><h4>Contacto</h4><ul><li>Lima, Perú</li><li><a data-wa class="phone"></a></li><li><a class="mail email"></a></li></ul></div>
   </div>
+  <div class="giant" aria-hidden="true">DEMO</div>
+  <div class="wrap copy"><span>© <span id="year"></span> EMPRESA DEMO S.A.C.</span><span>Seguridad &amp; Prevención</span></div>
 </footer>
 
-<!-- ================= FLOTANTES Y MODALES ================= -->
+<!-- ============ NAV FLOTANTE + MENÚ ============ -->
 <style>
-.wa-float{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,211,102,.45);transition:transform .25s}
-.wa-float:hover{transform:scale(1.08)}
-.wa-float .ico{font-size:30px}
-.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ping 2.4s infinite}
-@keyframes ping{to{transform:scale(1.6);opacity:0}}
-.to-top{position:fixed;right:max(1.35rem,env(safe-area-inset-right));bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 70px);z-index:40;width:46px;height:46px;border-radius:12px;background:var(--blue-d);color:#fff;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s}
-.to-top.show{opacity:1;pointer-events:auto;transform:none}
-.to-top .ico{font-size:22px;stroke-width:2.5}
-dialog{border:0;padding:0;border-radius:var(--radius);width:min(760px,100% - 2rem);max-height:calc(100svh - 2rem);margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgba(8,14,22,.72);backdrop-filter:blur(3px)}
-dialog[open]{animation:pop .3s ease}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
-.close{position:absolute;top:.8rem;right:.8rem;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.2);display:grid;place-items:center}
-.close .ico{font-size:22px;stroke-width:2.5}
-#svcModal{position:fixed}
-.svc-body{padding:clamp(1.3rem,3vw,2rem)}
-.svc-body h3{font-size:clamp(1.25rem,3vw,1.5rem);margin-bottom:.8rem}
-.svc-body p{color:var(--muted)}
-.svc-body p+p{margin-top:.8rem}
-.svc-body ul{margin:1rem 0 0 1.2rem;color:var(--muted)}
-.svc-body .tags{margin-top:1rem}
-.svc-body .btn{margin-top:1.5rem}
-#lightbox{background:transparent;box-shadow:none;width:min(1100px,100% - 1rem);overflow:visible}
-#lightbox img{max-height:82svh;margin:auto;border-radius:12px;object-fit:contain}
-#lightbox .close{top:-.6rem;right:-.2rem}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
-.lb-nav .ico{font-size:24px;stroke-width:2.5}
-.lb-prev{left:.5rem}.lb-next{right:.5rem}
-.lb-count{color:#fff;text-align:center;margin-top:.6rem;font-size:.9rem}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-.no-js .reveal{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+.pill{position:fixed;left:50%;bottom:max(1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:.8rem;padding:.4rem .4rem .4rem .5rem;border-radius:14px;background:rgba(16,19,24,.82);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.pill .num{font-family:var(--display);font-stretch:125%;font-size:.68rem;font-weight:700;padding:.3rem .5rem;border-radius:7px;background:#fff;color:#000;font-variant-numeric:tabular-nums}
+.pill .lab span{display:inline-block;animation:labUp .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes labUp{from{transform:translateY(100%) rotate(6deg);opacity:0}}
+.pill .lab{overflow:hidden;display:inline-block;font-family:var(--display);font-stretch:125%;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;min-width:8.5em}
+.pill .tg{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.pill .tg span{display:block;width:16px;height:1.5px;background:#fff;position:relative;transition:transform .3s,background .3s}
+.pill .tg span::before,.pill .tg span::after{content:"";position:absolute;left:0;width:16px;height:1.5px;background:#fff;transition:transform .3s}
+.pill .tg span::before{top:-5px}.pill .tg span::after{top:5px}
+.pill.open .tg span{background:transparent}
+.pill.open .tg span::before{transform:translateY(5px) rotate(45deg)}
+.pill.open .tg span::after{transform:translateY(-5px) rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:1rem 1rem 6rem;background:rgba(5,6,8,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.menu.open{opacity:1;visibility:visible}
+.mcard{width:min(560px,100%);background:#14171c;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:clamp(1.3rem,4vw,2rem);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+.menu.open .mcard{transform:none}
+.mlinks a{opacity:0;transform:translateY(14px);transition:opacity .2s,transform .3s,color .2s}
+.menu.open .mlinks a{opacity:1;transform:none;transition:opacity .4s calc(var(--k)*45ms + .1s),transform .5s cubic-bezier(.2,.8,.2,1) calc(var(--k)*45ms + .1s),color .2s}
+.menu.open .mlinks a:hover{transform:translateX(6px);transition-delay:0s}
+.mcard h5{font-size:.68rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:.8rem;font-weight:600}
+.mlinks{display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1.5rem}
+.mlinks a{display:inline-block;font-family:var(--display);font-stretch:110%;font-weight:500;font-size:clamp(1.3rem,4.5vw,1.8rem);line-height:1.35}
+.mlinks a:hover,.mlinks a.cur{color:var(--accent)}
+.mfoot{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.6rem;font-size:.84rem}
+.mfoot a:hover{color:var(--accent)}
+.mfoot ul{list-style:none;display:grid;gap:.3rem}
+.mcard .btn{width:100%;margin-top:1.4rem;border-radius:10px}
+.wa-f{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:80;width:54px;height:54px;border-radius:14px;background:#25d366;color:#04210f;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.35);transition:transform .25s}
+.wa-f:hover{transform:translateY(-3px)}
+.wa-f .ico{font-size:28px}
+@media (max-width:520px){.pill .lab{min-width:6.5em;font-size:.66rem}.wa-f{width:50px;height:50px}.mlinks{grid-template-columns:1fr}.mfoot{grid-template-columns:1fr}}
 </style>
-<a class="wa-float" data-wa aria-label="Escríbenos por WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
-<button class="to-top" id="toTop" aria-label="Volver arriba"><svg class="ico"><use href="#i-up"/></svg></button>
-
-<dialog id="svcModal" aria-labelledby="svcTitle">
-  <button class="close" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
-  <div class="art" id="svcArt"></div>
-  <div class="svc-body"><h3 id="svcTitle"></h3><div id="svcText"></div><a href="#contacto" class="btn btn-primary" id="svcQuote">Cotizar este servicio</a></div>
-</dialog>
-
-<dialog id="aboutModal" aria-labelledby="aboutTitle">
-  <button class="close" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
-  <div class="art a-blue"><svg class="ico"><use href="#i-shieldok"/></svg></div>
-  <div class="svc-body">
-    <h3 id="aboutTitle">¿Quiénes somos?</h3>
-    <p>En <strong>EMPRESA DEMO S.A.C.</strong> proporcionamos soluciones avanzadas en seguridad electrónica y prevención de incendios en Perú. Con más de 17 años de experiencia de nuestro personal, nos posicionamos como líderes por nuestro compromiso con la calidad, la innovación y la satisfacción del cliente.</p>
-    <p>Nuestro equipo de profesionales certificados diseña, implementa y mantiene sistemas de seguridad integral que protegen lo que más se valora: vidas humanas, tu hogar, tu negocio y tu tranquilidad.</p>
-    <div class="mv">
-      <article><h4><svg class="ico"><use href="#i-target"/></svg>Misión</h4><p>Brindar soluciones integrales en seguridad electrónica y prevención de incendios con tecnología avanzada y un enfoque personalizado, con servicios confiables que superen las expectativas.</p></article>
-      <article><h4><svg class="ico"><use href="#i-eye"/></svg>Visión</h4><p>Ser líderes en seguridad electrónica y prevención de incendios en Perú, innovando constantemente con soluciones que marquen la diferencia.</p></article>
+<nav class="pill" id="pill" aria-label="Navegación">
+  <span class="num" id="pNum">01</span><span class="lab" id="pLab"><span>Inicio</span></span>
+  <button class="tg" id="pTog" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+</nav>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="mcard" role="dialog" aria-label="Menú">
+    <h5>Menú</h5>
+    <div class="mlinks" id="mLinks"></div>
+    <div class="mfoot">
+      <div><h5>Síguenos</h5><ul id="mSocial"></ul></div>
+      <div><h5>Contacto</h5><ul><li><a data-wa class="phone"></a></li><li><a class="mail email"></a></li><li>Lima, Perú</li></ul></div>
     </div>
-    <a href="#contacto" class="btn btn-primary" data-close>Cotizar ahora</a>
+    <a href="#contacto" class="btn btn-a" data-close>Cotizar</a>
   </div>
-</dialog>
+</div>
+<a class="wa-f" data-wa aria-label="Escríbenos por WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
 
-<dialog id="lightbox" aria-label="Galería de imágenes">
-  <button class="close" data-close aria-label="Cerrar"><svg class="ico"><use href="#i-x"/></svg></button>
-  <img id="lbImg" alt="">
-  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior"><svg class="ico"><use href="#i-left"/></svg></button>
-  <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente"><svg class="ico"><use href="#i-right"/></svg></button>
-  <p class="lb-count" id="lbCount"></p>
-</dialog>
+<style>
+/* Móvil: todo centrado y simétrico */
+@media (max-width:700px){
+  .sec-head{flex-direction:column;align-items:center;text-align:center;gap:1rem}
+  .sec-head .h2,.sec-head p{max-width:none}
+  .about{justify-items:center;text-align:center}
+  .about .lead{margin-inline:auto}
+  .mv article{align-items:center;text-align:center}
+  .zone{justify-items:center;text-align:center}.zone p{margin-inline:auto}.mapc{width:100%}
+  .faq .left{align-items:center;text-align:center}.faq .left .btn{align-self:center!important}
+  .cinfo{text-align:center;align-items:center}
+  .row{flex-direction:column;gap:.5rem;text-align:center}
+  .li{grid-template-columns:1fr!important;justify-items:center;text-align:center;gap:.55rem!important}
+  .li .n{display:none}.li .ico{grid-row:auto!important;grid-column:auto!important;justify-self:center;order:-1;font-size:1.6rem}
+  .li p,.li .bar{grid-column:auto!important}.li .bar{width:55%}
+  .li:hover h3,.li.on h3{transform:none}
+  .fgrid{text-align:center}.fgrid>div:first-child{grid-column:1/-1;display:flex;justify-content:center}
+  .copy{justify-content:center;text-align:center}
+}
 
+</style>
 <script>
 /* ===================== CONFIGURACIÓN (edita aquí) ===================== */
 const CONFIG = {
-  whatsapp: "51999999999",          // un solo número para toda la web
+  whatsapp: "51999999999",
   phoneLabel: "999 999 999",
   email: "contacto@ejemplo.com",
-  // Pon el link real de cada red. Las que queden en "" no se muestran.
-  social: { facebook: "", instagram: "", youtube: "", linkedin: "", tiktok: "" },
-  // Fotos reales de obras (opcional). Ej.: ["./assets/images/galeria/1.png", "./assets/images/galeria/2.jpg"]
-  // Si se llena, aparece una galería con visor debajo de los tipos de proyecto.
-  gallery: []
+  // Links de redes. Las que queden en "" no se muestran.
+  social: { Facebook: "", Instagram: "", LinkedIn: "", YouTube: "", TikTok: "" },
+  // Fotos reales de obras (opcional), ej.: ["./assets/images/galeria/1.png"]
+  gallery: [],
+  videos: [["","Instalación de sistemas (ejemplo)"],["","Puesta en marcha (ejemplo)"]]
 };
-
 const SERVICES = [
-  {id:"deteccion", t:"Sistemas de Detección de Incendios", icon:"i-detector", c:"a-orange", tags:["NFPA 72"],
-   s:"Identificación temprana de cualquier amenaza de fuego con dispositivos automáticos, manuales y alarmas integradas.",
-   d:["En DEMO implementamos sistemas avanzados de detección de incendios diseñados para asegurar la pronta identificación de cualquier amenaza de fuego.","Nuestros servicios abarcan desde la instalación de dispositivos automáticos y manuales hasta sistemas de alarmas contra incendios integrados. Además, ofrecemos mantenimiento periódico y monitoreo continuo para que tus instalaciones estén siempre protegidas.","Nuestra prioridad es brindar el servicio cumpliendo estándares internacionales y la norma NFPA 72."]},
-  {id:"extincion", t:"Sistemas de Extinción de Incendios", icon:"i-ext", c:"a-red", tags:["NFPA 13","NFPA 14","NFPA 10"],
-   s:"Rociadores automáticos, gabinetes y extintores portátiles adecuados para cada entorno y tipo de fuego.",
-   d:["En DEMO proveemos soluciones completas de extinción de incendios, adecuadas para diferentes entornos y necesidades.","Desde sistemas automáticos de rociadores que se activan en caso de incendio hasta extintores portátiles para distintos tipos de fuego, nos aseguramos de que todos los equipos cumplan las normas NFPA 13, NFPA 14, NFPA 10 y estándares internacionales.","También ofrecemos instalación, inspección y mantenimiento para que todo funcione correctamente cuando más se necesite."]},
-  {id:"motobomba", t:"Sistema de Motobomba contra Incendios", icon:"i-pump", c:"a-blue", tags:["NFPA 20","NFPA 25"],
-   s:"Instalación y mantenimiento de motobombas y electrobombas contra incendio con personal certificado de fábrica.",
-   d:["En DEMO proveemos soluciones completas para la instalación y mantenimiento de motobombas y electrobombas contra incendio, siguiendo las normas NFPA 20, NFPA 25 y las indicaciones del fabricante.","Contamos con personal capacitado y con certificaciones directamente de fábrica."]},
-  {id:"cctv", t:"Sistema de CCTV e Intrusión", icon:"i-cctv", c:"a-navy", tags:["Cámaras","Control de acceso","BMS"],
-   s:"Cámaras, control de acceso, sistemas de intrusión e integración en plataformas BMS.",
-   d:["En DEMO implementamos sistemas de seguridad electrónica como cámaras, control de acceso y sistemas de intrusión, con integración en plataformas BMS."]},
-  {id:"ingenieria", t:"Diseño e Ingeniería", icon:"i-plan", c:"a-amber", tags:["Proyectos a medida"],
-   s:"Diseño e ingeniería de sistemas de extinción, detección, CCTV y seguridad eléctrica.",
-   d:["Contamos con personal capacitado para el desarrollo del diseño e ingeniería de:"], list:["Sistemas de extinción","Sistemas de detección","Sistemas de CCTV","Sistemas de seguridad eléctrica"]}
+  {t:"Detección de incendios", icon:"i-detector", tags:["NFPA 72"], d:"Detectores automáticos, dispositivos manuales y alarmas integradas, con mantenimiento periódico y monitoreo continuo."},
+  {t:"Extinción de incendios", icon:"i-ext", tags:["NFPA 13","NFPA 14","NFPA 10"], d:"Rociadores automáticos, gabinetes y extintores portátiles. Instalación, inspección y mantenimiento."},
+  {t:"Motobombas contra incendio", icon:"i-pump", tags:["NFPA 20","NFPA 25"], d:"Motobombas y electrobombas con personal certificado directamente de fábrica."},
+  {t:"CCTV e intrusión", icon:"i-cctv", tags:["Cámaras","Accesos","BMS"], d:"Cámaras, control de acceso, sistemas de intrusión e integración en plataformas BMS."},
+  {t:"Diseño e ingeniería", icon:"i-plan", tags:["A medida"], d:"Diseño de sistemas de extinción, detección, CCTV y seguridad eléctrica."}
 ];
 const PILLARS = [
-  ["p1","i-award","Compromiso y Excelencia"],
-  ["p2","i-bulb","Innovación y Tecnología Avanzada"],
-  ["p3","i-shieldok","Integridad y Profesionalismo"],
-  ["p4","i-leaf","Responsabilidad Social y Ambiental"]
+  ["Compromiso y excelencia","Calidad en cada instalación y cumplimiento de normas.","i-award","b1"],
+  ["Innovación y tecnología","Equipos de última generación para cada necesidad.","i-bulb","b3"],
+  ["Integridad y profesionalismo","Personal capacitado y certificado de fábrica.","i-shield","b4"],
+  ["Responsabilidad social y ambiental","Protegemos personas y su entorno.","i-leaf","b5"]
 ];
-const VIDEOS = [["0v8VQAMA88k","Video de proyecto 1"],["wWn1ysNMd7I","Video de proyecto 2"]];
+const FAQ = [
+  ["¿Qué servicios realiza DEMO?","Detección y extinción de incendios, motobombas contra incendio, CCTV e intrusión, y diseño e ingeniería de sistemas.","i-list"],
+  ["¿Bajo qué normas trabajan?","Cumplimos las normas NFPA 72, 13, 14, 10, 20 y 25, además de las indicaciones de cada fabricante.","i-shield"],
+  ["¿Dónde están ubicados?","Estamos en Lima y atendemos proyectos en el Perú.","i-pin"],
+  ["¿Cuánta experiencia tienen?","Nuestro personal cuenta con más de 17 años de experiencia en el sector.","i-clock"],
+  ["¿Ofrecen mantenimiento?","Sí. Realizamos instalación, inspección, mantenimiento periódico y monitoreo de los sistemas.","i-wrench"],
+  ["¿Cómo pido una cotización?","Escríbenos por WhatsApp o usa el formulario de contacto y te respondemos a la brevedad.","i-send"]
+];
+const STRIP = [["i-detector","NFPA 72"],["i-ext","NFPA 13"],["i-ext","NFPA 14"],["i-ext","NFPA 10"],["i-pump","NFPA 20"],["i-pump","NFPA 25"],["i-cctv","CCTV"],["i-shield","Control de acceso"],["i-plan","Ingeniería"],["i-cctv","Integración BMS"]];
 
 /* ===================== LÓGICA ===================== */
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const ico = (id, cls="ico") => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
-const waLink = (msg="Hola DEMO, quisiera información sobre sus servicios.") => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+const ico = id => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const waLink = (m="Hola, quisiera información sobre sus servicios.") => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
+const pad = n => String(n).padStart(2,"0");
 
 // Contacto
 $$("[data-wa]").forEach(a => { a.href = waLink(); a.target = "_blank"; a.rel = "noopener"; });
-$$(".phone").forEach(e => { if (!e.matches("a.row")) e.textContent = CONFIG.phoneLabel; });
+$$(".phone").forEach(e => e.textContent = CONFIG.phoneLabel);
 $$(".email").forEach(e => e.textContent = CONFIG.email);
 $$("a.mail").forEach(a => a.href = "mailto:" + CONFIG.email);
 $("#year").textContent = new Date().getFullYear();
 
-// Redes (solo las que tienen link)
-const SOC = {
-  facebook:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/>',
-  instagram:'<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2C9.3 2 9 2 7.9 2.1 4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2z"/>',
-  youtube:'<path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/>',
-  linkedin:'<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/>',
-  tiktok:'<path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.3v12.6a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.9 5.9 0 1 0 5.1 5.8V9.4a7.6 7.6 0 0 0 4.5 1.4V7.5a4.3 4.3 0 0 1-3.4-1.7z"/>',
-  whatsapp:'<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5 13.8c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-3-.7a10.8 10.8 0 0 1-4.2-3.7 4.8 4.8 0 0 1-1-2.5 2.8 2.8 0 0 1 .9-2.1.9.9 0 0 1 .7-.3h.5c.2 0 .4 0 .6.4l.8 1.9c0 .2.1.3 0 .5-.4.9-.9.9-.7 1.3a6.7 6.7 0 0 0 3.3 2.9c.3.1.4.1.6-.1s.6-.7.8-.9.4-.2.6-.1l1.7.8c.3.1.4.2.5.3a1.9 1.9 0 0 1-.1 1.1z"/>'
+// Franja del hero
+const stripHTML = STRIP.map(([i,t]) => `<span>${ico(i)}${t}</span>`).join("");
+$("#strip").innerHTML = stripHTML + stripHTML;
+
+// Servicios: panel con columnas
+$("#svcBgs").innerHTML = SERVICES.map((s,i) => `<div class="pbg b${i+1}${i?"":" on"}">${ico(s.icon)}</div>`).join("");
+$("#svcCols").innerHTML = SERVICES.map((s,i) => `<button class="pcol${i?"":" on"}" data-i="${i}" aria-expanded="${!i}"><h3>${s.t}</h3><div class="pd"><div><p>${s.d}</p><div class="norms">${s.tags.map(t=>`<span>${t}</span>`).join("")}</div></div></div></button>`).join("");
+const setSvc = i => {
+  $$(".pcol").forEach((c,k) => { c.classList.toggle("on", k===i); c.setAttribute("aria-expanded", k===i); });
+  $$(".pbg").forEach((b,k) => b.classList.toggle("on", k===i));
+  $("#svcNum").textContent = pad(i+1);
 };
-const socialHTML = Object.entries({...CONFIG.social, whatsapp: waLink()}).filter(([,u]) => u)
-  .map(([k,u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${k}"><svg viewBox="0 0 24 24">${SOC[k]}</svg></a>`).join("");
-$("#socialsInfo").innerHTML = socialHTML; $("#socialsFoot").innerHTML = socialHTML;
+$("#svcCols").addEventListener("click", e => { const c = e.target.closest(".pcol"); if (c) setSvc(+c.dataset.i); });
+if (matchMedia("(hover:hover) and (min-width:901px)").matches) $("#svcCols").addEventListener("mouseover", e => { const c = e.target.closest(".pcol"); if (c) setSvc(+c.dataset.i); });
+let auto = setInterval(() => { const cur = $$(".pcol").findIndex(c => c.classList.contains("on")); setSvc((cur+1) % SERVICES.length); }, 5000);
+$("#svcPanel").addEventListener("pointerenter", () => clearInterval(auto), {once:true});
+$("#svcPanel").addEventListener("focusin", () => clearInterval(auto), {once:true});
 
-// Pilares
-$("#pillars").innerHTML = PILLARS.map(([c,i,t]) => `<div class="pillar ${c} reveal">${ico(i)}<span class="badge">${ico(i)}</span><h3>${t}</h3></div>`).join("");
-
-// Servicios
-$("#services").innerHTML = SERVICES.map(s => `
-  <button class="card reveal" data-svc="${s.id}" aria-haspopup="dialog">
-    <div class="art ${s.c}">${ico(s.icon)}</div>
-    <div class="body"><h3>${s.t}</h3><div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join("")}</div><span class="more">Ver detalle ${ico("i-arrow")}</span></div>
-  </button>`).join("");
-$("#footServices").innerHTML = SERVICES.map(s => `<li><a href="#servicios" data-svc="${s.id}">${s.t}</a></li>`).join("");
-$("#f-subject").innerHTML = "<option>Consulta general</option>" + SERVICES.map(s => `<option>${s.t}</option>`).join("");
-
-// Modal Nosotros
-document.addEventListener("click", e => { if (e.target.closest("[data-about]")) $("#aboutModal").showModal(); });
-
-// Modal de servicio
-const svcModal = $("#svcModal");
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-svc]"); if (!b) return;
-  e.preventDefault();
-  const s = SERVICES.find(x => x.id === b.dataset.svc);
-  $("#svcArt").className = "art " + s.c; $("#svcArt").innerHTML = ico(s.icon);
-  $("#svcTitle").textContent = s.t;
-  $("#svcText").innerHTML = s.d.map(p => `<p>${p}</p>`).join("") + (s.list ? `<ul>${s.list.map(l => `<li>${l}</li>`).join("")}</ul>` : "") + `<div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join("")}</div>`;
-  $("#svcQuote").onclick = () => { svcModal.close(); $("#f-subject").value = s.t; };
-  svcModal.showModal(); svcModal.scrollTop = 0;
+// Pilares: lista con vista previa que sigue al cursor
+$("#pillars").innerHTML = PILLARS.map(([t,d,i,b],k) => `<div class="li rv" data-k="${k}"><span class="n">${pad(k+1)}</span><h3>${t}</h3><p>${d}</p><span class="bar"><i></i></span>${ico(i)}</div>`).join("");
+const peek = $("#peek");
+$("#pillars").addEventListener("mousemove", e => {
+  const li = e.target.closest(".li"); if (!li) return;
+  const [, , i, b] = PILLARS[+li.dataset.k];
+  if (peek.dataset.k !== li.dataset.k) { peek.className = "peek on " + b; peek.innerHTML = ico(i); peek.dataset.k = li.dataset.k; }
+  peek.style.left = e.clientX + 150 + "px"; peek.style.top = e.clientY + "px";
 });
+$("#pillars").addEventListener("mouseleave", () => { peek.classList.remove("on"); peek.dataset.k = ""; });
 
-// Galería opcional con visor
-const G = CONFIG.gallery;
-$("#gallery").innerHTML = G.map((g,i) => `<button data-i="${i}" aria-label="Ver foto ${i+1} de ${G.length}"><img src="${g}" alt="Proyecto DEMO ${i+1}" loading="lazy"></button>`).join("");
-const lb = $("#lightbox"); let cur = 0;
-const show = i => { cur = (i + G.length) % G.length; $("#lbImg").src = G[cur]; $("#lbImg").alt = `Proyecto DEMO ${cur+1}`; $("#lbCount").textContent = `${cur+1} / ${G.length}`; };
-$("#gallery").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) { show(+b.dataset.i); lb.showModal(); } });
-$("#lbPrev").onclick = () => show(cur-1); $("#lbNext").onclick = () => show(cur+1);
-lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") show(cur-1); if (e.key === "ArrowRight") show(cur+1); });
-let tx = 0; lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
-lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
-
-// Cerrar modales y bloquear el scroll de fondo
-$$("dialog").forEach(d => {
-  d.addEventListener("click", e => { const c = e.target.closest("[data-close]"); if (e.target === d || c) { if (!c || c.tagName !== "A") e.preventDefault(); d.close(); if (c && c.tagName === "A") setTimeout(() => $("#contacto").scrollIntoView({behavior:"smooth"}), 50); } });
-  new MutationObserver(() => document.body.style.overflow = $$("dialog").some(x => x.open) ? "hidden" : "").observe(d, {attributes:true, attributeFilter:["open"]});
-});
-
-// Videos: YouTube se carga solo al hacer clic
-$("#videos").innerHTML = VIDEOS.map(([id,t]) => `<div class="video reveal"><span class="play"><span>${ico("i-play")}</span><em>${t} (ejemplo)</em></span></div>`).join("");
+// Videos (YouTube se carga solo al hacer clic) + efecto de píxeles
+$("#videos").innerHTML = CONFIG.videos.map(([id,t],k) => `<button class="vid" data-yt="${id}" aria-label="Reproducir ${t}"><span class="pix">${"<i></i>".repeat(60)}</span><span class="cap"><span><small>Video ${pad(k+1)}</small><b>${t}</b></span><span class="play">${ico("i-play")}</span></span></button>`).join("");
+$$(".vid .pix i").forEach(i => i.style.transitionDelay = Math.random()*700 + "ms");
 $("#videos").addEventListener("click", e => {
-  const v = e.target.closest("[data-yt]"); if (!v) return;
-  v.outerHTML = `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" title="Video de DEMO" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+  const v = e.target.closest("[data-yt]"); if (!v || !v.dataset.yt) return;
+  v.outerHTML = `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+});
+$("#gallery").innerHTML = CONFIG.gallery.map((g,i) => `<img src="${g}" alt="Proyecto ${i+1}" loading="lazy">`).join("");
+
+// Preguntas
+$("#faqList").innerHTML = FAQ.map(([q,a,i],k) => `<div class="q${k?"":" on"}"><button aria-expanded="${!k}">${q}<span class="qi">${ico(i)}</span></button><div class="a"><div><p>${a}</p></div></div></div>`).join("");
+$("#faqList").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const q = b.parentElement, open = !q.classList.contains("on");
+  $$(".q").forEach(x => { x.classList.remove("on"); x.firstElementChild.setAttribute("aria-expanded", false); });
+  if (open) { q.classList.add("on"); b.setAttribute("aria-expanded", true); }
 });
 
-// Formulario: WhatsApp o email
+// Formulario
+$("#f-subject").innerHTML = "<option>Consulta general</option>" + SERVICES.map(s => `<option>${s.t}</option>`).join("");
 const form = $("#quoteForm");
-const buildMsg = () => { const f = new FormData(form); return `Hola DEMO, soy ${f.get("nombres")}.\nServicio: ${f.get("asunto")}\nTeléfono: ${f.get("telefono")}\n\n${f.get("mensaje")}`; };
-const valid = () => { if (!form.checkValidity()) { form.reportValidity(); return false; } return true; };
-form.addEventListener("submit", e => { e.preventDefault(); if (valid()) { const a = Object.assign(document.createElement("a"), {href: waLink(buildMsg()), target: "_blank", rel: "noopener"}); document.body.append(a); a.click(); a.remove(); } });
-$("#sendMail").onclick = () => { if (valid()) location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Cotización: " + $("#f-subject").value)}&body=${encodeURIComponent(buildMsg())}`; };
-$$("[data-quote]").forEach(b => b.addEventListener("click", () => setTimeout(() => $("#f-name").focus({preventScroll:true}), 700)));
+const msg = () => { const f = new FormData(form); return `Hola, soy ${f.get("nombres")}.\nServicio: ${f.get("asunto")}\nTeléfono: ${f.get("telefono")}\n\n${f.get("mensaje")}`; };
+const ok = () => { if (!form.checkValidity()) { form.reportValidity(); return false; } return true; };
+form.addEventListener("submit", e => { e.preventDefault(); if (ok()) { const a = Object.assign(document.createElement("a"), {href: waLink(msg()), target: "_blank", rel: "noopener"}); document.body.append(a); a.click(); a.remove(); } });
+$("#sendMail").onclick = () => { if (ok()) location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Cotización: " + $("#f-subject").value)}&body=${encodeURIComponent(msg())}`; };
 
-// Menú móvil
-const nav = $("#nav"), burger = $("#burger"), menu = $("#menu");
-const toggleMenu = open => { menu.classList.toggle("open", open); nav.classList.toggle("menu-open", open); burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú"); };
-burger.onclick = () => toggleMenu(!menu.classList.contains("open"));
-menu.addEventListener("click", e => { if (e.target.closest("a")) toggleMenu(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") toggleMenu(false); });
-addEventListener("resize", () => { if (innerWidth > 900) toggleMenu(false); });
-
-// Scroll: nav, botón subir y enlace activo
+// Menús
 const sections = $$("main section[id]");
-const onScroll = () => {
-  const y = scrollY;
-  nav.classList.toggle("scrolled", y > 40);
-  $("#toTop").classList.toggle("show", y > 600);
-  let id = "inicio"; sections.forEach(s => { if (y + innerHeight * .35 >= s.offsetTop) id = s.id; });
-  if (id === "pilares") id = "nosotros";
-  $$(".menu a:not(.btn)").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
-};
-addEventListener("scroll", onScroll, {passive:true}); onScroll();
-$("#toTop").onclick = () => scrollTo({top:0, behavior:"smooth"});
+const links = sections.map((s,i) => `<a href="#${s.id}" data-close style="--k:${i}">${s.dataset.label}</a>`).join("");
+$("#mLinks").innerHTML = links;
+$("#footMenu").innerHTML = sections.map(s => `<li><a href="#${s.id}">${s.dataset.label}</a></li>`).join("");
+$("#footSvc").innerHTML = SERVICES.map((s,i) => `<li><a href="#servicios" data-svc="${i}">${s.t}</a></li>`).join("");
+document.addEventListener("click", e => { const a = e.target.closest("[data-svc]"); if (a) setSvc(+a.dataset.svc); });
+const soc = Object.entries(CONFIG.social).filter(([,u]) => u);
+$("#mSocial").innerHTML = (soc.length ? soc : [["WhatsApp", waLink()]]).map(([n,u]) => `<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join("");
+const menu = $("#menu"), pill = $("#pill"), tog = $("#pTog");
+const setMenu = o => { menu.classList.toggle("open", o); pill.classList.toggle("open", o); menu.setAttribute("aria-hidden", !o); tog.setAttribute("aria-expanded", o); tog.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú"); if (o) menu.querySelector("a").focus({preventScroll:true}); };
+tog.onclick = () => setMenu(!menu.classList.contains("open"));
+menu.addEventListener("click", e => { if (e.target === menu || e.target.closest("[data-close]")) setMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-// Animaciones de entrada + contadores
+// Títulos: cada letra sube desde un "piso" invisible, inclinada, y se endereza
+let ci = 0;
+$$("[data-split]").forEach(el => {
+  const txt = el.textContent.trim(); if (!el.previousElementSibling?.hasAttribute("data-split")) ci = 0;
+  el.innerHTML = txt.split(" ").map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="c" style="--i:${ci++}">${c}</span>`).join("")}</span>`).join(" ") + `<span class="sr">${txt}</span>`;
+});
+
+// Animaciones al entrar en pantalla
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
-  en.target.classList.add("in"); io.unobserve(en.target);
-  en.target.querySelectorAll("[data-count]").forEach(el => {
-    const end = +el.dataset.count, t0 = performance.now();
-    const step = t => { const p = Math.min((t - t0) / 1400, 1); el.textContent = "+" + Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+  const el = en.target; io.unobserve(el);
+  el.classList.add("in");
+  el.querySelectorAll?.("[data-count]").forEach(c => {
+    const end = +c.dataset.count, t0 = performance.now();
+    const st = t => { const p = Math.min((t - t0) / 1600, 1); c.textContent = Math.round(end * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(st); };
+    if (!reduce) requestAnimationFrame(st);
   });
-}), {threshold:.12});
-$$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + "ms"; io.observe(el); });
+}), {threshold:.15});
+$$(".rv,[data-split],.vid").forEach((el,i) => { if (el.classList.contains("rv")) el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+
+// Píldora: número y nombre de la sección actual
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting) return;
+  const i = sections.indexOf(en.target);
+  $("#pNum").textContent = pad(i+1);
+  $("#pLab").innerHTML = `<span>${en.target.dataset.label}</span>`;
+  $$("#mLinks a").forEach((a,k) => a.classList.toggle("cur", k === i));
+}), {rootMargin:"-45% 0px -50% 0px"});
+sections.forEach(s => spy.observe(s));
+
+// Brasas del hero (canvas ligero, se pausa fuera de pantalla)
+const cv = $("#embers"), cx = cv.getContext("2d");
+let W, H, parts = [], run = true;
+const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); };
+const mk = (y) => ({x: Math.random()*W, y: y ?? H + 10, r: Math.random()*2 + .6, v: Math.random()*.6 + .25, s: Math.random()*1.2 + .3, ph: Math.random()*6.28, a: Math.random()*.6 + .3});
+const init = () => { size(); parts = Array.from({length: W < 600 ? 40 : 80}, () => mk(Math.random()*H)); };
+const draw = t => {
+  if (!run) return;
+  cx.clearRect(0,0,W,H);
+  for (const p of parts) {
+    p.y -= p.v; p.x += Math.sin(t/1000*p.s + p.ph) * .35;
+    if (p.y < -10) Object.assign(p, mk());
+    const life = Math.min(1, p.y / H + .15);
+    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.283);
+    cx.fillStyle = `rgba(255,${130 + (p.r*30|0)},40,${p.a*life})`;
+    cx.shadowColor = "rgba(255,120,30,.9)"; cx.shadowBlur = 8; cx.fill();
+  }
+  requestAnimationFrame(draw);
+};
+if (!reduce) {
+  init(); requestAnimationFrame(draw);
+  addEventListener("resize", () => { init(); });
+  new IntersectionObserver(([en]) => { const was = run; run = en.isIntersecting; if (run && !was) requestAnimationFrame(draw); }).observe($(".hero"));
+}
 }
 </script>
 </body>
